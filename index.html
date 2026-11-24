@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Paul &amp; Jeasette · The Wedding</title>
+<meta name="description" content="John Paul &amp; Jeasette are getting married · 12 June 2027">
+<meta property="og:title" content="John Paul &amp; Jeasette · The Wedding">
+<meta property="og:description" content="12 June 2027 · You're invited">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    :root{--bg:#f5f4f0;--fg:#0c0c0c;--mute:#74746d;--line:rgba(12,12,12,.16);--accent:#0c0c0c;--display:'Bodoni Moda',serif;--body:'Jost',sans-serif;--ease:cubic-bezier(.19,1,.22,1)}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--fg);font:300 1.05rem/1.75 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,88vw);margin-inline:auto}
+    .narrow{width:min(720px,88vw);margin-inline:auto}
+    .center{text-align:center}
+    .muted{color:var(--mute)}
+    .label{display:inline-block;font:400 .7rem/1.6 var(--body);letter-spacing:.34em;text-transform:uppercase}
+    .display{font-family:var(--display);font-weight:400;line-height:1.05}
+    .display i{font-style:italic}
+    section{position:relative;padding:clamp(5rem,13vw,10rem) 0}
+    .tight{padding-top:0}
+    h2.display{font-size:clamp(2.6rem,7vw,5.5rem);margin:.35em 0 .7em}
+    .invert{background:var(--fg);color:var(--bg);--line:rgba(245,244,240,.22);--mute:#a3a39c}
+
+    /* ---------- motion helpers ---------- */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+    .reveal.in{opacity:1;transform:none}
+    .rule{height:1px;background:var(--line);margin:3.5rem 0;transform:scaleX(0);transition:transform 1.8s var(--ease)}
+    .rule.in{transform:scaleX(1)}
+    .photo{background:#d6d5cf var(--img) center/cover no-repeat;filter:grayscale(1)}
+    .clip{clip-path:inset(100% 0 0 0);transform:scale(1.1);transition:clip-path 1.6s var(--ease) var(--d,0s),transform 2s var(--ease) var(--d,0s),filter .8s}
+    .clip.in{clip-path:inset(0);transform:none}
+    .link{position:relative;display:inline-block}
+    .link::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:currentColor}
+    .link:hover::after{animation:redraw .9s var(--ease)}
+    @keyframes redraw{0%{transform:scaleX(1);transform-origin:right}50%{transform:scaleX(0);transform-origin:right}51%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+    @keyframes fade{to{opacity:1}}
+    @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+    /* ---------- curtain, progress, nav ---------- */
+    .curtain{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--fg);color:var(--bg);animation:lift 1.3s var(--ease) 1.8s forwards}
+    .curtain span{font:italic 400 clamp(2.2rem,6vw,3.6rem) var(--display);opacity:0;animation:fade 1s ease .2s forwards,fadeOut .5s ease 1.4s forwards}
+    @keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
+    .progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:#fff;mix-blend-mode:difference;transform:scaleX(0);transform-origin:left}
+    .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 5vw;color:#fff;mix-blend-mode:difference}
+    .brand{font:400 1.3rem var(--display)}
+    .nav ul{display:flex;gap:clamp(1rem,3vw,2.6rem);list-style:none}
+    .nav ul a{position:relative}
+    .nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+    .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+    .nav ul{align-items:center}
+    .nav ul a.nav-btn{padding:.6em .9em .6em 1.25em;border:1px solid currentColor;transition:background .5s var(--ease),color .5s var(--ease)}
+    .nav ul a.nav-btn::after{display:none}
+    .nav ul a.nav-btn:hover{background:#fff;color:#000}
+
+    /* ---------- hero ---------- */
+    .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5vw 5rem}
+    .kicker{margin-bottom:2.2rem}
+    .late{opacity:0;animation:fade 1.2s ease var(--d) forwards}
+    .names{font-size:clamp(4.2rem,17vw,15rem);line-height:.9;letter-spacing:-.02em}
+    .names .row{display:block;overflow:hidden;padding-bottom:.05em}
+    .names .r2{font-style:italic;font-size:.42em;text-align:center;line-height:1.3}
+    .names .r3{text-align:right}
+    .char{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards;animation-delay:calc(1.9s + var(--i) * 55ms)}
+    @keyframes rise{to{transform:none}}
+    .hero-meta{display:flex;align-items:center;gap:1.5rem;margin-top:3rem}
+    .hero-meta .grow{flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;animation:grow 1.8s var(--ease) 2.6s forwards}
+    @keyframes grow{to{transform:scaleX(1)}}
+    .cue{position:absolute;left:50%;bottom:0;width:1px;height:72px;background:var(--line);overflow:hidden}
+    .cue::after{content:"";position:absolute;left:0;top:-36px;width:1px;height:36px;background:var(--fg);animation:drip 2.2s var(--ease) infinite}
+    @keyframes drip{to{top:100%}}
+
+    /* ---------- marquee ---------- */
+    .marquee{overflow:hidden;white-space:nowrap;padding:1.4rem 0;background:var(--fg);color:var(--bg)}
+    .track{display:inline-flex;animation:marq 40s linear infinite}
+    .track span{font:italic 400 clamp(1.6rem,4vw,3rem) var(--display);padding-right:3rem}
+    @keyframes marq{to{transform:translateX(-50%)}}
+
+    /* ---------- when & where ---------- */
+    .when{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2.5rem,7vw,7rem);align-items:center}
+    .when .photo{aspect-ratio:4/5}
+    .when h2.display{font-size:clamp(2.4rem,5.5vw,4.6rem)}
+    .when .rule{margin:2.5rem 0}
+    .venues{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .venues h3{font-size:1.7rem;margin:.4rem 0 .2rem}
+    .venues .link{margin-top:1rem}
+
+    /* ---------- countdown ---------- */
+    .count{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem}
+    .count>div{display:flex;flex-direction:column;align-items:center;gap:.8rem;border-left:1px solid var(--line);padding:0 .5rem}
+    .count>div:first-child{border-left:0}
+    .num{display:block;font:400 clamp(3rem,9vw,7.5rem)/1 var(--display);font-variant-numeric:tabular-nums}
+    .num.flip{animation:tick .6s var(--ease)}
+    @keyframes tick{from{opacity:0;transform:translateY(-25%)}}
+
+    /* ---------- story ---------- */
+    .lead{font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.18;margin:1.5rem 0 4rem}
+    .w{opacity:.13;transition:opacity .5s}
+    .w.on{opacity:1}
+    .story-body{display:grid;grid-template-columns:1fr 1fr;gap:3rem;color:var(--mute)}
+    .signoff{font-size:1.6rem;margin-top:3rem}
+
+    /* ---------- entourage ---------- */
+    .pair{display:grid;grid-template-columns:1fr 1fr;margin:2.5rem 0}
+    .pair>*{padding:0 1.5rem}
+    .pair>*:first-child{border-right:1px solid var(--line)}
+    .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:2.5rem 0}
+    .nm{font:400 clamp(1.1rem,2vw,1.35rem)/1.9 var(--display);margin-top:.5rem}
+
+    /* ---------- details ---------- */
+    .attire{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:4.5rem}
+    .big{font:italic 400 clamp(1.8rem,3.6vw,2.8rem)/1.2 var(--display);margin-top:.5rem}
+    .swatches{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.5rem}
+    .swatches span{width:clamp(48px,7vw,72px);aspect-ratio:1;border-radius:50%;background:var(--c);border:1px solid rgba(245,244,240,.35);transform:scale(0);transition:transform 1s var(--ease) calc(var(--n) * .09s)}
+    .swatches.in span{transform:scale(1)}
+
+    /* ---------- timeline ---------- */
+    .timeline{position:relative;max-width:760px;margin-top:3rem}
+    .timeline::before,.tl-fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+    .tl-fill{background:var(--fg);transform:scaleY(var(--p,0));transform-origin:top}
+    .tl-row{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;padding:1.5rem 0}
+    .tl-time{text-align:right;font-size:clamp(1.4rem,3vw,2.2rem)}
+    .tl-dot{justify-self:center;position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--fg);transition:background .6s .3s}
+    .tl-row.in .tl-dot{background:var(--fg)}
+
+    /* ---------- gifts & unplugged ---------- */
+    .verse{font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.4;margin-top:1.5rem}
+    .outline{font:400 clamp(3.4rem,15vw,12rem)/1 var(--display);margin:.2em 0 .3em;color:transparent;-webkit-text-stroke:1px var(--bg);background:linear-gradient(90deg,var(--bg) 50%,transparent 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),background-position 2.4s var(--ease) .3s}
+    .outline.in{background-position:0 0}
+
+    /* ---------- faq ---------- */
+    details{border-top:1px solid var(--line)}
+    details:last-of-type{border-bottom:1px solid var(--line)}
+    summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem 0;font:400 clamp(1.2rem,2.4vw,1.6rem)/1.3 var(--display)}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font:300 1.8rem/1 var(--body);transition:transform .5s var(--ease)}
+    details[open] summary::after{transform:rotate(45deg)}
+    details p{padding-bottom:1.6rem;color:var(--mute);max-width:60ch;animation:fade .6s ease}
+
+    /* ---------- gallery ---------- */
+    .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,15vw,210px);gap:12px;margin-top:3rem}
+    .gallery .photo:hover{filter:grayscale(0)}
+    .g1{grid-column:1/4;grid-row:span 3}.g2{grid-column:4/7;grid-row:span 2}.g3{grid-column:4/7}
+    .g4{grid-column:1/3;grid-row:span 2}.g5{grid-column:3/5;grid-row:span 2}.g6{grid-column:5/7;grid-row:span 2}
+
+    /* ---------- footer ---------- */
+    .footer{padding:7rem 0 3rem}
+    .foot-names{font-size:clamp(4rem,14vw,10rem);margin:1.2rem 0 1.6rem}
+    .footer p.label{display:block;margin-bottom:1.2rem}
+
+        /* ---------- image hero ---------- */
+    .hero{color:var(--bg);--line:rgba(245,244,240,.35);isolation:isolate;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:-1;background:var(--fg)}
+    .hero-bg .photo{position:absolute;inset:0;background-color:var(--fg);background-position:center 35%;transform:scale(1.15);animation:settle 4s var(--ease) 1.8s forwards}
+    .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,.6) 0%,rgba(12,12,12,.3) 45%,rgba(12,12,12,.85) 100%)}
+    .hero .cue::after{background:var(--bg)}
+    @keyframes settle{to{transform:none}}
+
+    /* ---------- image breakline ---------- */
+    .breakline{position:relative;height:clamp(280px,60vh,600px);margin-bottom:clamp(5rem,13vw,10rem);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--bg);clip-path:inset(50% 0 50% 0);transition:clip-path 1.8s var(--ease)}
+    .breakline.in{clip-path:inset(0)}
+    .breakline .photo{position:absolute;inset:-20% 0;transform:translateY(var(--y,0))}
+    .breakline::after{content:"";position:absolute;inset:0;background:rgba(12,12,12,.4)}
+    .breakline-text{position:relative;z-index:1}
+    .breakline-text .display{font-size:clamp(2.2rem,6vw,4.8rem);margin-top:.6rem}
+
+    /* ---------- rsvp cta ---------- */
+    .rsvp{overflow:hidden;isolation:isolate}
+    .rsvp-bg{position:absolute;inset:0;z-index:-1}
+    .rsvp-bg::after{content:"";position:absolute;inset:0;background:rgba(245,244,240,.86)}
+    .btn{position:relative;display:inline-block;margin-top:2.8rem;padding:1.2rem 2.8rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font:400 .75rem/1 var(--body);letter-spacing:.34em;text-transform:uppercase;isolation:isolate;overflow:hidden;transition:color .6s var(--ease)}
+    .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+    .btn:hover,.btn:focus-visible{color:var(--fg)}
+    .btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
+
+        /* ---------- mobile ---------- */
+    @media (max-width:780px){
+    html{overflow-x:hidden}
+    body{overflow-x:clip}
+
+    
+    .footer{padding-inline:6vw}
+    /* base rhythm */
+    body{font-size:1rem}
+    .label{letter-spacing:.26em}
+    section{padding:clamp(4.5rem,16vw,6rem) 0}
+    .tight{padding-top:0}
+    h2.display{font-size:clamp(2.5rem,12vw,3.4rem)}
+    .rule{margin:2.5rem 0}
+
+    /* nav: monogram + RSVP only */
+    .nav{padding:1.1rem 6vw}
+    .nav li{display:none}
+    .nav li:has(a[href="#rsvp"]){display:block}
+
+    /* hero: names sit low, photo shows above them */
+    .hero{justify-content:flex-end;padding:6rem 6vw 6.5rem}
+    .hero-bg .photo{background-position:center 30%}
+    .kicker{margin-bottom:1.2rem}
+    .names{font-size:clamp(4.5rem,23vw,7.5rem)}
+    .hero-meta{flex-direction:column;align-items:flex-start;gap:.8rem;margin-top:2rem}
+    .hero-meta .grow{width:100%;flex:none}
+    .cue{height:56px}
+
+    /* when & where: edge-to-edge photo, venues split by a hairline */
+    .when{grid-template-columns:1fr;gap:2.5rem}
+    .when .photo{width:100vw;margin-left:-6vw}
+    .when h2.display{font-size:clamp(2.4rem,11vw,3.2rem)}
+    .when .rule{margin:2rem 0}
+    .venues{grid-template-columns:1fr;gap:0}
+    .venues>div+div{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+
+    /* countdown: one row, like a clock */
+    .count{margin-top:2rem}
+    .count>div{gap:.5rem;padding:0 .2rem}
+    .num{font-size:clamp(2rem,10vw,2.8rem)}
+    .count .label{font-size:.62rem;letter-spacing:.14em}
+
+    /* story */
+    .lead{margin:1.2rem 0 2.5rem}
+    .story-body{grid-template-columns:1fr;gap:1.2rem}
+    .signoff{margin-top:2rem}
+
+    /* breakline: taller, more immersive */
+    .breakline{height:72svh;margin-bottom:clamp(4.5rem,16vw,6rem)}
+
+    /* entourage: one column, short centred hairline between groups */
+    .pair{grid-template-columns:1fr;margin:1.8rem 0}
+    .pair>*{padding:0}
+    .pair>*:first-child{border-right:0}
+    .pair>*+*{position:relative;margin-top:1.6rem;padding-top:1.6rem}
+    .pair>*+*::before{content:"";position:absolute;top:0;left:50%;width:32px;height:1px;background:var(--line);transform:translateX(-50%)}
+    .trio{grid-template-columns:1fr;gap:1.6rem;margin:1.8rem 0}
+    .nm{font-size:1.15rem;line-height:1.8}
+
+    /* details */
+    .attire{grid-template-columns:1fr;gap:2rem;margin-bottom:3.5rem}
+
+    /* timeline */
+    .tl-row{grid-template-columns:1fr 36px 1fr;padding:1.1rem 0}
+
+    /* faq */
+    summary{padding:1.3rem 0}
+
+    /* gallery */
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:44vw;gap:8px;margin-top:2rem}
+    .gallery .photo{grid-column:auto;grid-row:auto}
+    .gallery .g1{grid-column:1/-1;grid-row:span 2}
+    .gallery .g6{grid-column:1/-1}
+
+    /* rsvp: full-width button, easy to tap with a thumb */
+    .btn{display:block;width:100%;padding:1.35rem 1rem}
+    
+    
+    }
+    
+</style>
+</head>
+<body>
+
+    <div class="curtain" aria-hidden="true"><span>J &amp; J</span></div>
+    <div class="progress" aria-hidden="true"></div>
+
+        <nav class="nav">
+        <a href="#top" class="brand">J&amp;J</a>
+        <ul>
+            <li><a class="label" href="#story">Story</a></li>
+            <li><a class="label" href="#details">Details</a></li>
+            <li><a class="label" href="#gallery">Gallery</a></li>
+            <li><a class="label nav-btn" href="#rsvp">RSVP</a></li>
+        </ul>
+        </nav>
+        
+        <header class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"><div class="photo" style="--img:url('https://images.unsplash.com/photo-1629687465588-894090aea629?auto=format&fit=crop&w=2400&q=70')"></div></div>
+        <p class="label kicker late" style="--d:2.1s">The wedding of</p>
+        <h1 class="names display">
+            <span class="row"><span class="split">John</span></span>
+            <span class="row r2"><span class="split">&amp;</span></span>
+            <span class="row r3"><span class="split">Jeasette</span></span>
+        </h1>
+        <div class="hero-meta late" style="--d:2.5s">
+            <span class="label">12 · 06 · 2027</span>
+            <span class="grow"></span>
+            <span class="label">#JohnMeetsJeasette</span>
+        </div>
+        <span class="cue" aria-hidden="true"></span>
+        </header>
+
+        <div class="marquee" aria-hidden="true">
+        <div class="track"><span>John &amp; Jeasette</span><span>— 12 June 2027 —</span></div>
+    </div>
+
+    <section id="when">
+        <div class="wrap when">
+            <div class="photo clip" style="--img:url('C.jpg')" role="img" aria-label="John and Jeasette"></div>
+            <div>
+            <p class="label reveal">Save the date</p>
+            <h2 class="display reveal">Saturday,<br><i>the twelfth of June,</i><br>2027</h2>
+            <p class="reveal" style="--d:.1s">Three o'clock in the afternoon</p>
+            <div class="rule"></div>
+            <div class="venues">
+                <div class="reveal">
+                <p class="label">Ceremony</p>
+                <h3 class="display">Archdiocesan Shrine & Parish of St. James the Greaterl</h3>
+                <p class="muted">Street Address, City</p>
+                <a class="link label" href="https://maps.app.goo.gl/zEstrU6yH4hQkAYa7" target="_blank" rel="noopener">Open map ↗</a>
+                </div>
+                <div class="reveal" style="--d:.15s">
+                <p class="label">Reception</p>
+                <h3 class="display">idk</h3>
+                <p class="muted">Street Address, City</p>
+                <a class="link label" href="https://maps.app.goo.gl/NJxFRL669KPhUcHT8" target="_blank" rel="noopener">Open map ↗</a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="invert center" id="countdown">
+        <div class="wrap">
+            <p class="label reveal">Counting down to forever</p>
+            <div class="count reveal" style="--d:.15s">
+            <div><span class="num" data-unit="days">00</span><span class="label">Days</span></div>
+            <div><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
+            <div><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
+            <div><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="story">
+        <div class="wrap">
+            <p class="label reveal">Our story</p>
+            <p class="lead display" data-words>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            <div class="story-body">
+            <p class="reveal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            <p class="reveal" style="--d:.15s">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            </div>
+            <p class="signoff display reveal"><i>With love, Jeasette &amp; John Paul</i></p>
+        </div>
+    </section>
+        <div class="breakline">
+        <div class="photo" style="--img:url('https://images.unsplash.com/photo-1606490208247-b65be3d94cd1?auto=format&fit=crop&w=2400&q=70')" role="img" aria-label="John Paul and Jeasette"></div>
+        <div class="breakline-text">
+            <p class="label">Since 2017</p>
+            <p class="display"><i>and still talking</i></p>
+        </div>
+    </div>
+    <section id="entourage" class="center tight">
+        <div class="wrap">
+            <p class="label reveal">With the blessing of</p>
+            <h2 class="display reveal">The <i>Entourage</i></h2>
+            <div class="pair reveal">
+            <div><p class="label">Parents of the Groom</p><p class="nm">Mr. John Paul<br>Mrs. Jeasette</p></div>
+            <div><p class="label">Parents of the Bride</p><p class="nm">Mr. John Paul<br>Mrs. Jeasette</p></div>
+            </div>
+            <div class="rule"></div>
+            <p class="label reveal">Principal Sponsors</p>
+            <div class="pair reveal">
+            <p class="nm">Mr. sd;licsdl<br>Mr. lskdcjlasd<br>Mr. sdcsdlkj<br>Mr. laksdcjlad</p>
+            <p class="nm">Mrs. sdklcdl<br>Mrs. alskdcjaldkc<br>Mrs. sldckadlkc<br>Mrs. sdclkasdlca</p>
+            </div>
+            <div class="rule"></div>
+            <div class="pair reveal">
+            <div><p class="label">Best Man</p><p class="nm">Joshua garcia</p></div>
+            <div><p class="label">Maid of Honor</p><p class="nm">alsdkcdl</p></div>
+            </div>
+            <div class="pair reveal">
+            <div><p class="label">Groomsmen</p><p class="nm">dscksdhckd<br>Msdl;can<br>dlskclUy<br>skldcjlsdCo</p></div>
+            <div><p class="label">Bridesmaids</p><p class="nm">csddswa<br>qweopfndc<br>dckdcky<br>Hanslkdcjdsklo</p></div>
+            </div>
+            <div class="rule"></div>
+            <div class="trio reveal">
+            <div><p class="label">Candle</p><p class="nm">qwe &amp; qwer</p></div>
+            <div><p class="label">Veil</p><p class="nm">Masdcd &amp; qwer</p></div>
+            <div><p class="label">Cord</p><p class="nm">Jehosvsdjkc &amp; wsdcsd</p></div>
+            </div>
+            <div class="pair reveal">
+            <div><p class="label">Ring Bearer</p><p class="nm">LclskKes</p></div>
+            <div><p class="label">Flower Girl</p><p class="nm">MiSDCKDs</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="details" class="invert">
+        <div class="wrap">
+            <p class="label reveal">The finer details</p>
+            <h2 class="display reveal">Strictly <i>formal</i></h2>
+            <div class="attire">
+            <div class="reveal"><p class="label">Gentlemen</p><p class="big">Black suit or barong</p></div>
+            <div class="reveal" style="--d:.12s"><p class="label">Ladies</p><p class="big">Long gown</p></div>
+            </div>
+            <p class="label reveal">The colours — black, white &amp; every grey between</p>
+            <div class="swatches">
+            <span style="--c:#0c0c0c;--n:0"></span><span style="--c:#3a3a38;--n:1"></span><span style="--c:#77776f;--n:2"></span><span style="--c:#bdbcb6;--n:3"></span><span style="--c:#f5f4f0;--n:4"></span>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline">
+        <div class="wrap center">
+            <p class="label reveal">The order of the day</p>
+            <h2 class="display reveal">Wedding <i>timeline</i></h2>
+        </div>
+        <div class="timeline wrap">
+            <span class="tl-fill"></span>
+            <div class="tl-row reveal"><span class="tl-time display">3:00 PM</span><span class="tl-dot"></span><span class="label">Ceremony</span></div>
+            <div class="tl-row reveal"><span class="tl-time display">4:30 PM</span><span class="tl-dot"></span><span class="label">Photos</span></div>
+            <div class="tl-row reveal"><span class="tl-time display">5:30 PM</span><span class="tl-dot"></span><span class="label">Cocktails</span></div>
+            <div class="tl-row reveal"><span class="tl-time display">6:30 PM</span><span class="tl-dot"></span><span class="label">Reception</span></div>
+            <div class="tl-row reveal"><span class="tl-time display">9:00 PM</span><span class="tl-dot"></span><span class="label">Dancing</span></div>
+        </div>
+    </section>
+
+    <section id="gifts" class="center tight">
+        <div class="narrow">
+            <p class="label reveal">Gift guide</p>
+            <p class="verse display reveal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+        </div>
+    </section>
+
+    <section class="invert center">
+        <p class="label reveal">A gentle request</p>
+        <h2 class="outline reveal">Unplugged</h2>
+        <p class="narrow reveal muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+    </section>
+
+    <section id="faq">
+        <div class="narrow">
+            <div class="center"><p class="label reveal">Good to know</p><h2 class="display reveal">Questions</h2></div>
+            <details class="reveal"><summary>Can I bring a plus-one?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+            <details class="reveal"><summary>Are children welcome?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+            <details class="reveal"><summary>Is there parking at the venue?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+            <details class="reveal"><summary>What if I have dietary restrictions?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+            <details class="reveal"><summary>When should I reply?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+        </div>
+    </section>
+
+    <section id="gallery" class="tight">
+        <div class="wrap">
+            <p class="label reveal">Moments</p>
+            <h2 class="display reveal">Our <i>gallery</i></h2>
+            <div class="gallery">
+            <div class="photo clip g1" style="--img:url('images/gallery-1.jpg')"></div>
+            <div class="photo clip g2" style="--img:url('images/gallery-2.jpg');--d:.1s"></div>
+            <div class="photo clip g3" style="--img:url('images/gallery-3.jpg');--d:.2s"></div>
+            <div class="photo clip g4" style="--img:url('images/gallery-4.jpg')"></div>
+            <div class="photo clip g5" style="--img:url('images/gallery-5.jpg');--d:.1s"></div>
+            <div class="photo clip g6" style="--img:url('images/gallery-6.jpg');--d:.2s"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RSVP SECTION ===== -->
+        <section id="rsvp" class="rsvp center">
+        <div class="rsvp-bg photo" style="--img:url('https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=2000&q=70')" aria-hidden="true"></div>
+        <div class="narrow">
+            <p class="label reveal">Kindly reply</p>
+            <h2 class="display reveal">Will you <i>join us?</i></h2>
+            <p class="reveal muted" style="--d:.1s">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="reveal" style="--d:.2s">
+                <a class="btn" href="YOUR-RSVP-LINK" target="_blank" rel="noopener">RSVP now</a>
+            </div>
+        </div>
+    </section>
+    <footer class="invert center footer">
+        <p class="label">See you there</p>
+        <p class="foot-names display">J <i>&amp;</i> J</p>
+        <p class="label">12 · 06 · 2027 · #John PaulMeetsJeasette</p>    
+        <a href="#top" class="label link">Back to top ↑</a>
+    </footer>
+
+    <script>
+        
+        /* ===== EDIT: wedding date & time ===== */
+        const WEDDING_DATE = new Date('2027-01-12T15:00:00+08:00');
+
+        /* split hero names into letters */
+        let n = 0;
+        document.querySelectorAll('.split').forEach(el => {
+        const chars = [...el.textContent]; el.textContent = '';
+        chars.forEach(ch => { const s = document.createElement('span'); s.className = 'char'; s.style.setProperty('--i', n++); s.textContent = ch; el.appendChild(s); });
+        });
+
+        /* marquee: repeat content until wide enough, then double it for a seamless loop */
+        document.querySelectorAll('.track').forEach(t => {
+        const base = t.innerHTML;
+        for (let k = 0; t.scrollWidth < innerWidth && k < 12; k++) t.innerHTML += base;
+        t.innerHTML += t.innerHTML;
+        });
+
+        /* reveal on scroll */
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: 0.15 });
+        document.querySelectorAll('.reveal, .rule, .clip, .swatches, .breakline').forEach(el => io.observe(el));
+
+        /* scroll-linked effects */
+        const lead = document.querySelector('[data-words]');
+        lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+        const words = lead.querySelectorAll('.w');
+        const bar = document.querySelector('.progress');
+        const tl = document.querySelector('.timeline');
+        const breaks = document.querySelectorAll('.breakline');
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const progressOf = el => { const r = el.getBoundingClientRect(), vh = innerHeight; return Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .3))); };
+        let busy = false;
+        function onScroll() {
+        const d = document.documentElement;
+        bar.style.transform = `scaleX(${d.scrollTop / (d.scrollHeight - d.clientHeight)})`;
+        const lit = Math.round(progressOf(lead) * words.length * 1.2);
+        words.forEach((w, k) => w.classList.toggle('on', k < lit));
+        tl.style.setProperty('--p', progressOf(tl));
+        if (!still) breaks.forEach(b => { const r = b.getBoundingClientRect(); b.style.setProperty('--y', ((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px'); });
+        document.querySelectorAll('.clip:not(.in), .breakline:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .85 && r.bottom > 0) el.classList.add('in'); });
+        busy = false;
+        }
+        addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        onScroll();
+
+        /* countdown */
+        const nums = document.querySelectorAll('[data-unit]');
+        function tick() {
+        const ms = Math.max(0, WEDDING_DATE - Date.now());
+        const v = { days: Math.floor(ms / 864e5), hours: Math.floor(ms / 36e5) % 24, minutes: Math.floor(ms / 6e4) % 60, seconds: Math.floor(ms / 1e3) % 60 };
+        nums.forEach(el => {
+            const val = String(v[el.dataset.unit]).padStart(2, '0');
+            if (el.textContent !== val) { el.textContent = val; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+        });
+        }
+        tick(); setInterval(tick, 1000);
+    </script>
+</body>
+</html>
