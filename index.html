@@ -179,6 +179,21 @@
     .btn:hover,.btn:focus-visible{color:var(--fg)}
     .btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
 
+        /* ---------- rsvp lookup ---------- */
+    .lookup{margin-top:3rem}
+    .lookup>.label{display:block;margin-bottom:1rem;color:var(--mute)}
+    .lookup .field{position:relative}
+    .lookup .field::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--fg);transform:scaleX(0);transition:transform .8s var(--ease)}
+    .lookup .field:focus-within::after{transform:scaleX(1)}
+    .lookup input{width:100%;padding:.3em 0 .45em;background:none;border:0;border-bottom:1px solid rgba(12,12,12,.3);border-radius:0;outline:0;color:var(--fg);font:italic 400 clamp(1.7rem,4.5vw,2.6rem)/1.2 var(--display);text-align:center}
+    .lookup input::placeholder{color:var(--mute);opacity:.5}
+    .lookup-msg{margin-top:1rem;font-size:.92rem;color:var(--mute);transition:color .4s}
+    .lookup.error .lookup-msg{color:#8b2323}
+    .lookup.error .field{animation:shake .4s}
+    .lookup .btn{margin-top:2rem;cursor:pointer}
+    .lookup .btn:disabled{opacity:.5;cursor:wait}
+    @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
         /* ---------- mobile ---------- */
     @media (max-width:780px){
     html{overflow-x:hidden}
@@ -465,9 +480,12 @@
             <p class="label reveal">Kindly reply</p>
             <h2 class="display reveal">Will you <i>join us?</i></h2>
             <p class="reveal muted" style="--d:.1s">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <div class="reveal" style="--d:.2s">
-                <a class="btn" href="YOUR-RSVP-LINK" target="_blank" rel="noopener">RSVP now</a>
-            </div>
+            <form class="lookup reveal" id="lookup" style="--d:.2s" novalidate>
+                <label class="label" for="guest-name">Find your invitation</label>
+                <div class="field"><input id="guest-name" placeholder="Your full name" autocomplete="name" spellcheck="false"></div>
+                <p class="lookup-msg" id="lookup-msg" aria-live="polite">Type your name exactly as it appears on your invitation.</p>
+                <button class="btn" type="submit">Continue</button>
+            </form>
         </div>
     </section>
     <footer class="invert center footer">
@@ -536,6 +554,37 @@
         });
         }
         tick(); setInterval(tick, 1000);
+
+        /* ===== EDIT: paste your Apps Script /exec URL (same one as in rsvp.html) ===== */
+        const RSVP_URL = 'https://script.google.com/macros/s/AKfycbyKDn8idG6puEvSMEQe1yQCUH9ehg-YjTsSCQepdTdsYccb_96C4KKzu8Vdjzj1vgSz/exec';
+
+        const lookupForm = document.getElementById('lookup');
+        const lookupInput = document.getElementById('guest-name');
+        const lookupBtn = lookupForm.querySelector('button');
+        const lookupMsg = document.getElementById('lookup-msg');
+        const lookupHint = lookupMsg.textContent;
+
+        function lookupFail(text) {
+        lookupMsg.textContent = text;
+        lookupForm.classList.remove('error'); void lookupForm.offsetWidth; lookupForm.classList.add('error');
+        }
+        lookupInput.addEventListener('input', () => { lookupForm.classList.remove('error'); lookupMsg.textContent = lookupHint; });
+
+        lookupForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = lookupInput.value.trim();
+        if (!name) return lookupFail('Please enter your full name.');
+        lookupBtn.disabled = true; lookupBtn.textContent = 'Searching…';
+        try {
+            const r = await fetch(RSVP_URL + '?name=' + encodeURIComponent(name)).then(r => r.json());
+            if (!r.found) return lookupFail("We couldn't find that name. Please type it exactly as it appears on your invitation.");
+            location.href = 'rsvp.html?name=' + encodeURIComponent(r.name);
+        } catch {
+            lookupFail('Connection problem. Please try again.');
+        } finally {
+            lookupBtn.disabled = false; lookupBtn.textContent = 'Continue';
+        }
+        });
     </script>
 </body>
 </html>
