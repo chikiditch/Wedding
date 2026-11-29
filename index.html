@@ -13,7 +13,8 @@
 <!-- ===== EDIT: path to your Brittany Signature file (same as in @font-face below) ===== -->
 <link rel="preload" href="fonts/BrittanySignature.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-    /* ===== EDIT: path to your Brittany Signature file ===== */
+    /* ===== EDIT: path to your The Seasons file ===== */
+    @font-face{font-family:'The Seasons';src:url('fonts/TheSeasons.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
     @font-face{font-family:'Brittany Signature';src:url('fonts/BrittanySignature.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
 
     :root{--bg:#faf6ec;--fg:#2f2e2c;--mute:#74746d;--line:rgba(47,46,44,.16);--accent:#2f2e2c;--display:'Cormorant Garamond',serif;--body:'Cormorant Garamond',serif;--script:'Brittany Signature','Cormorant Garamond',serif;--track:2pt;--ease:cubic-bezier(.19,1,.22,1)}
@@ -75,6 +76,7 @@
     .hero .kicker{margin-bottom:clamp(.5rem,1.5vw,1.2rem);text-align:center;font-size:clamp(1.1rem,1.8vw,1.5rem)}
     .late{opacity:0;animation:fade 1.2s ease var(--d) forwards}
     .names{font-family:var(--script);font-weight:400;font-size:clamp(4.4rem,13vw,11rem);line-height:1.3;letter-spacing:0;text-align:center;white-space:nowrap}
+    .hero .names{font-family:'The Seasons',serif}
     .names .write{padding:.6em .8em;margin:-.6em -.8em}
     .hero-meta{position:absolute;left:5vw;right:5vw;bottom:clamp(1.5rem,3vw,2.5rem);display:flex;align-items:center;gap:1.5rem}
     .hero-meta .grow{flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;animation:grow 1.8s var(--ease) 2.6s forwards}
@@ -131,6 +133,8 @@
     /* ---------- details ---------- */
     .attire{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:4.5rem}
     .big{font:italic 400 clamp(1.8rem,3.6vw,2.8rem)/1.2 var(--display);margin-top:.5rem}
+    .attire-img{display:block;width:100%;max-width:260px;height:auto;margin-bottom:1.2rem}
+    .attire>div{max-width:260px;text-align:center}
     .swatches{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.5rem}
     .swatches span{width:clamp(48px,7vw,72px);aspect-ratio:1;border-radius:50%;background:var(--c);border:1px solid rgba(250,246,236,.35);transform:scale(0);transition:transform 1s var(--ease) calc(var(--n) * .09s)}
     .swatches.in span{transform:scale(1)}
@@ -240,6 +244,7 @@
 
     
     .footer{padding-inline:6vw}
+    .footer-bg{background-position:right center}
     /* base rhythm */
     body{font-size:1rem}
     section{padding:clamp(4.5rem,16vw,6rem) 0}
@@ -253,7 +258,8 @@
     .nav li:has(a[href="#rsvp"]){display:block}
 
     /* hero: name centred on screen, date row pinned to the bottom */
-    .hero{justify-content:center;padding:7rem 6vw}
+    .hero .names .write>span{display:block}
+    .hero{justify-content:center;padding:10rem 6vw}
     .hero-bg .photo{background-position:center 30%}
     .kicker{margin-bottom:.6rem}
     .names{font-size:clamp(3.6rem,18vw,6rem);display:flex;justify-content:center;margin-bottom:2.4rem}
@@ -302,7 +308,6 @@
     .nm{font-size:1.15rem;line-height:1.8}
 
     /* details */
-    .attire>div{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:clamp(1.2rem,2.5vw,2rem)}
     .attire-icon{grid-column:2;grid-row:1/3;width:clamp(56px,6vw,80px);height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 
     /* timeline */
@@ -323,8 +328,19 @@
     /* rsvp: full-width button, easy to tap with a thumb */
     .btn{display:block;width:100%;padding:1.35rem 1rem}
     
-    
-    }
+
+    /* section labels: bigger on mobile */
+    #story p.label.reveal:first-child,
+    #details p.label.reveal:first-child,
+    #timeline p.label.reveal:first-child,
+    section:has(.outline)>p.label,
+    #faq p.label.reveal:first-child,
+    #gifts p.label.reveal:first-child,
+    #gallery p.label.reveal:first-child{font-size:1.2rem}
+/* entourage role titles: bigger on mobile */
+    #entourage .pair .label,
+    #entourage .wrap>p.label:not(:first-child){font-size:0.75rem}
+}
     
 </style>
 </head>
@@ -345,7 +361,7 @@
         <header class="hero" id="top">
         <div class="hero-bg" aria-hidden="true"><div class="photo" style="--img:url('https://images.unsplash.com/photo-1629687465588-894090aea629?auto=format&fit=crop&w=2400&q=70')"></div></div>
         <p class="label kicker late" style="--d:2.1s">The wedding of</p>
-        <h1 class="names display"><span class="write" style="--d:2s">jp &amp; sette</span></h1>
+        <h1 class="names display"><span class="write" style="--d:2s"><span>JP</span> <span>&amp;</span> <span>Sette</span></span></h1>
         <div class="hero-meta late" style="--d:2.5s">
             <span class="label">02 · 05 · 2027</span>
             <span class="grow"></span>
@@ -431,8 +447,8 @@ And now, on February 5, 2027, we get to make another promise — to keep choosin
             <div><p class="label">Maid of Honor</p><p class="nm">Melissa Areola-Medinacelli</p></div>
             </div>
             <div class="pair reveal">
-            <div><p class="label">Groomsmen</p><p class="nm">Christine Mae Cabeza<br>Camella Singson<br>Arvee Gavino<br>Christian Mariscotes<br>Ariane Cinco<br>Kim John Rull Nate</p></div>
-            <div><p class="label">Bridesmaids</p><p class="nm">Eejay Jetomo<br>Alecks Jasper Losa<br>Eduardo Hernandez III<br>Jan Paolo Umerez<br>Mark Lester Revilloza</p></div>
+            <div><p class="label">Bridesmaids&men</p><p class="nm">Christine Mae Cabeza<br>Camella Singson<br>Arvee Gavino<br>Christian Mariscotes<br>Ariane Cinco<br>Kim John Rull Nate</p></div>
+            <div><p class="label">Groomsmen</p><p class="nm">Eejay Jetomo<br>Alecks Jasper Losa<br>Eduardo Hernandez III<br>Jan Paolo Umerez<br>Mark Lester Revilloza</p></div>
             </div>
             <div class="rule"></div>
             <div class="pair reveal">
@@ -447,8 +463,8 @@ And now, on February 5, 2027, we get to make another promise — to keep choosin
             <p class="label reveal">The finer details</p>
             <h2 class="display reveal">Strictly <i>formal</i></h2>
             <div class="attire">
-            <div class="reveal"><p class="label">Gentlemen</p><p class="big">Black suit and Tie</p></div>
-            <div class="reveal" style="--d:.12s"><p class="label">Ladies</p><p class="big">Long gown</p></div>
+            <div class="reveal"><img class="attire-img" src="images/suit.png" alt="Illustration of a black suit" loading="lazy"><p class="label">Gentlemen</p><p class="big">Black suit and Tie</p></div>
+            <div class="reveal" style="--d:.12s"><img class="attire-img" src="images/gown.png" alt="Illustration of a long gown" loading="lazy"><p class="label">Ladies</p><p class="big">Long gown</p></div>
             </div>
             <p class="label reveal">The colours — Honey Bloom, Lilac Mist, Sky Haze, Petal Blush &amp; Olive Green</p>
             <div class="swatches">
@@ -523,12 +539,12 @@ But if you’d like, a little contribution toward our future would mean so much 
             <p class="label reveal">Moments</p>
             <h2 class="display reveal">Our <i>gallery</i></h2>
             <div class="gallery">
-            <div class="photo clip g1" style="--img:url('images/gallery-1.jpg')"></div>
-            <div class="photo clip g2" style="--img:url('images/gallery-2.jpg');--d:.1s"></div>
-            <div class="photo clip g3" style="--img:url('images/gallery-3.jpg');--d:.2s"></div>
-            <div class="photo clip g4" style="--img:url('images/gallery-4.jpg')"></div>
-            <div class="photo clip g5" style="--img:url('images/gallery-5.jpg');--d:.1s"></div>
-            <div class="photo clip g6" style="--img:url('images/gallery-6.jpg');--d:.2s"></div>
+            <div class="photo clip g1" style="filter:none;--img:url('images/gallery/P-47.jpeg')"></div>
+            <div class="photo clip g2" style="filter:none;--img:url('images/gallery/P-49.jpeg');--d:.1s"></div>
+            <div class="photo clip g3" style="filter:none;--img:url('images/gallery/P-51.jpeg');--d:.2s"></div>
+            <div class="photo clip g4" style="filter:none;--img:url('images/gallery/P-52.jpeg')"></div>
+            <div class="photo clip g5" style="filter:none;--img:url('images/gallery/P-53.jpeg');--d:.1s"></div>
+            <div class="photo clip g6" style="filter:none;--img:url('images/gallery/P-55.jpeg');--d:.2s"></div>
             </div>
         </div>
     </section>
@@ -550,7 +566,6 @@ But if you’d like, a little contribution toward our future would mean so much 
     </section>
     <footer class="invert center footer">
         <p class="label">See you there</p>
-        <p class="foot-names display">J<i>&amp;</i>S</p>
         <p class="label">02 · 05 · 2027 · #JPisallSETTE</p>    
         <a href="#top" class="label link">Back to top ↑</a>
         <div class="footer-bg photo" style="--img:url('images/footer.jpeg')" aria-hidden="true"></div>
