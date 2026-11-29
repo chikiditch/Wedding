@@ -9,24 +9,30 @@
 <meta property="og:description" content="12 June 2027 · You're invited">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<!-- ===== EDIT: path to your Brittany Signature file (same as in @font-face below) ===== -->
+<link rel="preload" href="fonts/BrittanySignature.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-    :root{--bg:#f5f4f0;--fg:#0c0c0c;--mute:#74746d;--line:rgba(12,12,12,.16);--accent:#0c0c0c;--display:'Bodoni Moda',serif;--body:'Jost',sans-serif;--ease:cubic-bezier(.19,1,.22,1)}
+    /* ===== EDIT: path to your Brittany Signature file ===== */
+    @font-face{font-family:'Brittany Signature';src:url('fonts/BrittanySignature.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+
+    :root{--bg:#faf6ec;--fg:#2f2e2c;--mute:#74746d;--line:rgba(47,46,44,.16);--accent:#2f2e2c;--display:'Cormorant Garamond',serif;--body:'Cormorant Garamond',serif;--script:'Brittany Signature','Cormorant Garamond',serif;--track:2pt;--ease:cubic-bezier(.19,1,.22,1)}
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--fg);font:300 1.05rem/1.75 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.75 var(--body);letter-spacing:var(--track);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    input{letter-spacing:inherit;text-transform:inherit}
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,88vw);margin-inline:auto}
     .narrow{width:min(720px,88vw);margin-inline:auto}
     .center{text-align:center}
     .muted{color:var(--mute)}
-    .label{display:inline-block;font:400 .7rem/1.6 var(--body);letter-spacing:.34em;text-transform:uppercase}
+    .label{display:inline-block;font:400 .7rem/1.6 var(--body)}
     .display{font-family:var(--display);font-weight:400;line-height:1.05}
     .display i{font-style:italic}
     section{position:relative;padding:clamp(5rem,13vw,10rem) 0}
     .tight{padding-top:0}
     h2.display{font-size:clamp(2.6rem,7vw,5.5rem);margin:.35em 0 .7em}
-    .invert{background:var(--fg);color:var(--bg);--line:rgba(245,244,240,.22);--mute:#a3a39c}
+    .invert{background:var(--fg);color:var(--bg);--line:rgba(250,246,236,.22);--mute:#a3a39c}
 
     /* ---------- motion helpers ---------- */
     .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
@@ -42,14 +48,18 @@
     @keyframes redraw{0%{transform:scaleX(1);transform-origin:right}50%{transform:scaleX(0);transform-origin:right}51%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
     @keyframes fade{to{opacity:1}}
     @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+    /* handwritten reveal: a soft-edged mask sweeps left to right */
+    .write{display:inline-block;padding:.15em .35em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/250% 100% no-repeat;animation:write 2.2s cubic-bezier(.45,0,.25,1) var(--d,0s) forwards}
+    @keyframes write{to{-webkit-mask-position:0 0;mask-position:0 0}}
 
     /* ---------- curtain, progress, nav ---------- */
-    .curtain{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--fg);color:var(--bg);animation:lift 1.3s var(--ease) 1.8s forwards}
-    .curtain span{font:italic 400 clamp(2.2rem,6vw,3.6rem) var(--display);opacity:0;animation:fade 1s ease .2s forwards,fadeOut .5s ease 1.4s forwards}
+    .nav .label{font-size:clamp(.85rem,1.1vw,1rem)}
+    .curtain{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);color:var(--fg);animation:lift 1.3s var(--ease) 1.8s forwards}
+    .curtain span{font:400 clamp(3rem,9vw,5.5rem)/1.3 var(--script);letter-spacing:0;padding:.6em .8em;margin:-.6em -.8em;animation:write 1.2s cubic-bezier(.45,0,.25,1) .2s forwards,fadeOut .5s ease 1.5s forwards}
     @keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
     .progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:#fff;mix-blend-mode:difference;transform:scaleX(0);transform-origin:left}
     .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 5vw;color:#fff;mix-blend-mode:difference}
-    .brand{font:400 1.3rem var(--display)}
+    .brand{font:400 1.8rem/1 var(--script);letter-spacing:0}
     .nav ul{display:flex;gap:clamp(1rem,3vw,2.6rem);list-style:none}
     .nav ul a{position:relative}
     .nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
@@ -61,15 +71,12 @@
 
     /* ---------- hero ---------- */
     .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5vw 5rem}
-    .kicker{margin-bottom:2.2rem}
+    .hero .label{font-size:clamp(.8rem,1vw,.95rem)}
+    .hero .kicker{margin-bottom:clamp(.5rem,1.5vw,1.2rem);text-align:center;font-size:clamp(1.1rem,1.8vw,1.5rem)}
     .late{opacity:0;animation:fade 1.2s ease var(--d) forwards}
-    .names{font-size:clamp(4.2rem,17vw,15rem);line-height:.9;letter-spacing:-.02em}
-    .names .row{display:block;overflow:hidden;padding-bottom:.05em}
-    .names .r2{font-style:italic;font-size:.42em;text-align:center;line-height:1.3}
-    .names .r3{text-align:right}
-    .char{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards;animation-delay:calc(1.9s + var(--i) * 55ms)}
-    @keyframes rise{to{transform:none}}
-    .hero-meta{display:flex;align-items:center;gap:1.5rem;margin-top:3rem}
+    .names{font-family:var(--script);font-weight:400;font-size:clamp(4.4rem,13vw,11rem);line-height:1.3;letter-spacing:0;text-align:center;white-space:nowrap}
+    .names .write{padding:.6em .8em;margin:-.6em -.8em}
+    .hero-meta{position:absolute;left:5vw;right:5vw;bottom:clamp(1.5rem,3vw,2.5rem);display:flex;align-items:center;gap:1.5rem}
     .hero-meta .grow{flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;animation:grow 1.8s var(--ease) 2.6s forwards}
     @keyframes grow{to{transform:scaleX(1)}}
     .cue{position:absolute;left:50%;bottom:0;width:1px;height:72px;background:var(--line);overflow:hidden}
@@ -83,14 +90,21 @@
     @keyframes marq{to{transform:translateX(-50%)}}
 
     /* ---------- when & where ---------- */
-    .when{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2.5rem,7vw,7rem);align-items:center}
-    .when .photo{aspect-ratio:4/5}
     .when h2.display{font-size:clamp(2.4rem,5.5vw,4.6rem)}
     .when .rule{margin:2.5rem 0}
+    .when .label{font-size:clamp(.85rem,1.1vw,1rem)}
+    .when h2.display + p{font-size:clamp(1.2rem,1.5vw,1.45rem)}
     .venues{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
     .venues h3{font-size:1.7rem;margin:.4rem 0 .2rem}
     .venues .link{margin-top:1rem}
-
+    @media (min-width:781px){
+        #when{overflow:hidden}
+        .when{width:auto;margin:0;padding:0 5vw 0 calc(50vw + clamp(3rem,6vw,6rem))}
+        .when .photo{position:absolute;top:0;bottom:0;left:0;width:50vw;background-position:center}
+        .when>div:last-child{max-width:640px}
+        .when .label{font-size:clamp(.85rem,1.1vw,1rem)}
+        .when h2.display + p{font-size:clamp(1.2rem,1.5vw,1.45rem)}
+    }
     /* ---------- countdown ---------- */
     .count{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem}
     .count>div{display:flex;flex-direction:column;align-items:center;gap:.8rem;border-left:1px solid var(--line);padding:0 .5rem}
@@ -100,11 +114,12 @@
     @keyframes tick{from{opacity:0;transform:translateY(-25%)}}
 
     /* ---------- story ---------- */
-    .lead{font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.18;margin:1.5rem 0 4rem}
+        .lead{font-size:clamp(1.5rem,2.7vw,2.4rem);line-height:1.18;margin:1.5rem 0 4rem}
     .w{opacity:.13;transition:opacity .5s}
     .w.on{opacity:1}
     .story-body{display:grid;grid-template-columns:1fr 1fr;gap:3rem;color:var(--mute)}
-    .signoff{font-size:1.6rem;margin-top:3rem}
+    .signoff{font-family:var(--script);font-size:2.2rem;letter-spacing:0;margin-top:3rem}
+    .signoff i{font-style:normal}
 
     /* ---------- entourage ---------- */
     .pair{display:grid;grid-template-columns:1fr 1fr;margin:2.5rem 0}
@@ -117,19 +132,28 @@
     .attire{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:4.5rem}
     .big{font:italic 400 clamp(1.8rem,3.6vw,2.8rem)/1.2 var(--display);margin-top:.5rem}
     .swatches{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.5rem}
-    .swatches span{width:clamp(48px,7vw,72px);aspect-ratio:1;border-radius:50%;background:var(--c);border:1px solid rgba(245,244,240,.35);transform:scale(0);transition:transform 1s var(--ease) calc(var(--n) * .09s)}
+    .swatches span{width:clamp(48px,7vw,72px);aspect-ratio:1;border-radius:50%;background:var(--c);border:1px solid rgba(250,246,236,.35);transform:scale(0);transition:transform 1s var(--ease) calc(var(--n) * .09s)}
     .swatches.in span{transform:scale(1)}
 
     /* ---------- timeline ---------- */
     .timeline{position:relative;max-width:760px;margin-top:3rem}
-    .timeline::before,.tl-fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
-    .tl-fill{background:var(--fg);transform:scaleY(var(--p,0));transform-origin:top}
-    .tl-row{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;padding:1.5rem 0}
-    .tl-time{text-align:right;font-size:clamp(1.4rem,3vw,2.2rem)}
-    .tl-dot{justify-self:center;position:relative;z-index:1;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--fg);transition:background .6s .3s}
-    .tl-row.in .tl-dot{background:var(--fg)}
+    .tl-line{position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);pointer-events:none}
+    .tl-line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .tl-line path{fill:none;stroke:var(--line);stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .tl-line .tl-ink{clip-path:inset(0 0 calc(100% - var(--p,0) * 100%) 0)}
+    .tl-line .tl-ink path{stroke:var(--fg)}
+    .tl-list{list-style:none;position:relative}
+    .tl-item{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;padding:clamp(1.4rem,3vw,2.2rem) 0}
+    .tl-text{grid-row:1;grid-column:1;justify-self:end;position:relative;display:flex;flex-direction:column;text-align:right}
+    .tl-text::after{content:"";position:absolute;top:50%;right:-24px;width:18px;height:1px;background:var(--fg)}
+    .tl-time{font-size:clamp(1.4rem,3vw,2.2rem)}
+    .tl-icon{grid-row:1;grid-column:3;justify-self:start;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-4deg)}
+    .tl-item:nth-child(even) .tl-text{grid-column:3;justify-self:start;text-align:left}
+    .tl-item:nth-child(even) .tl-text::after{right:auto;left:-24px}
+    .tl-item:nth-child(even) .tl-icon{grid-column:1;justify-self:end;transform:rotate(4deg)}
 
     /* ---------- gifts & unplugged ---------- */
+    .outline + p{font-size:clamp(1.15rem,1.8vw,1.5rem)}
     .verse{font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.4;margin-top:1.5rem}
     .outline{font:400 clamp(3.4rem,15vw,12rem)/1 var(--display);margin:.2em 0 .3em;color:transparent;-webkit-text-stroke:1px var(--bg);background:linear-gradient(90deg,var(--bg) 50%,transparent 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),background-position 2.4s var(--ease) .3s}
     .outline.in{background-position:0 0}
@@ -150,15 +174,18 @@
     .g4{grid-column:1/3;grid-row:span 2}.g5{grid-column:3/5;grid-row:span 2}.g6{grid-column:5/7;grid-row:span 2}
 
     /* ---------- footer ---------- */
-    .footer{padding:7rem 0 3rem}
-    .foot-names{font-size:clamp(4rem,14vw,10rem);margin:1.2rem 0 1.6rem}
+    .footer{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7rem 0 3rem;overflow:hidden;isolation:isolate}
+    .footer-bg{position:absolute;inset:0;z-index:-1;background-color:var(--fg)}
+    .footer-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.55) 0%,rgba(47,46,44,.65) 50%,rgba(47,46,44,.85) 100%)}
+    .foot-names{font-family:var(--script);font-size:clamp(4rem,14vw,10rem);line-height:1.3;letter-spacing:0;margin:1.2rem 0 1.6rem}
+    .foot-names i{font-style:normal}
     .footer p.label{display:block;margin-bottom:1.2rem}
 
         /* ---------- image hero ---------- */
-    .hero{color:var(--bg);--line:rgba(245,244,240,.35);isolation:isolate;overflow:hidden}
+    .hero{color:var(--bg);--line:rgba(250,246,236,.35);isolation:isolate;overflow:hidden}
     .hero-bg{position:absolute;inset:0;z-index:-1;background:var(--fg)}
     .hero-bg .photo{position:absolute;inset:0;background-color:var(--fg);background-position:center 35%;transform:scale(1.15);animation:settle 4s var(--ease) 1.8s forwards}
-    .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,.6) 0%,rgba(12,12,12,.3) 45%,rgba(12,12,12,.85) 100%)}
+    .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.6) 0%,rgba(47,46,44,.3) 45%,rgba(47,46,44,.85) 100%)}
     .hero .cue::after{background:var(--bg)}
     @keyframes settle{to{transform:none}}
 
@@ -166,33 +193,45 @@
     .breakline{position:relative;height:clamp(280px,60vh,600px);margin-bottom:clamp(5rem,13vw,10rem);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--bg);clip-path:inset(50% 0 50% 0);transition:clip-path 1.8s var(--ease)}
     .breakline.in{clip-path:inset(0)}
     .breakline .photo{position:absolute;inset:-20% 0;transform:translateY(var(--y,0))}
-    .breakline::after{content:"";position:absolute;inset:0;background:rgba(12,12,12,.4)}
+    .breakline::after{content:"";position:absolute;inset:0;background:rgba(47,46,44,.4)}
     .breakline-text{position:relative;z-index:1}
     .breakline-text .display{font-size:clamp(2.2rem,6vw,4.8rem);margin-top:.6rem}
 
     /* ---------- rsvp cta ---------- */
     .rsvp{overflow:hidden;isolation:isolate}
-    .rsvp-bg{position:absolute;inset:0;z-index:-1}
-    .rsvp-bg::after{content:"";position:absolute;inset:0;background:rgba(245,244,240,.86)}
-    .btn{position:relative;display:inline-block;margin-top:2.8rem;padding:1.2rem 2.8rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font:400 .75rem/1 var(--body);letter-spacing:.34em;text-transform:uppercase;isolation:isolate;overflow:hidden;transition:color .6s var(--ease)}
+    .rsvp-bg{filter:none;position:absolute;inset:0;z-index:-1}
+    .rsvp-bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.8)}
+    .btn{position:relative;display:inline-block;margin-top:2.8rem;padding:1.2rem 2.8rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font:400 .75rem/1 var(--body);letter-spacing:var(--track);isolation:isolate;overflow:hidden;transition:color .6s var(--ease)}
     .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
     .btn:hover,.btn:focus-visible{color:var(--fg)}
     .btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
 
         /* ---------- rsvp lookup ---------- */
     .lookup{margin-top:3rem}
-    .lookup>.label{display:block;margin-bottom:1rem;color:var(--mute)}
+    .lookup>.label{display:block;margin-bottom:1rem}
     .lookup .field{position:relative}
     .lookup .field::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--fg);transform:scaleX(0);transition:transform .8s var(--ease)}
     .lookup .field:focus-within::after{transform:scaleX(1)}
-    .lookup input{width:100%;padding:.3em 0 .45em;background:none;border:0;border-bottom:1px solid rgba(12,12,12,.3);border-radius:0;outline:0;color:var(--fg);font:italic 400 clamp(1.7rem,4.5vw,2.6rem)/1.2 var(--display);text-align:center}
+    .lookup input{width:100%;padding:.3em 0 .45em;background:none;border:0;border-bottom:1px solid rgba(47,46,44,.3);border-radius:0;outline:0;color:var(--fg);font:italic 400 clamp(1.7rem,4.5vw,2.6rem)/1.2 var(--display);text-align:center}
     .lookup input::placeholder{color:var(--mute);opacity:.5}
-    .lookup-msg{margin-top:1rem;font-size:.92rem;color:var(--mute);transition:color .4s}
+    .lookup-msg{margin-top:1rem;font-size:.92rem;transition:color .4s}
     .lookup.error .lookup-msg{color:#8b2323}
     .lookup.error .field{animation:shake .4s}
     .lookup .btn{margin-top:2rem;cursor:pointer}
     .lookup .btn:disabled{opacity:.5;cursor:wait}
     @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .rsvp, .rsvp *{font-weight:700}
+    .rsvp .lookup input{font-weight:700}
+    .rsvp{color:#fff}
+    .rsvp .lookup input{color:#fff}
+    .rsvp .lookup input::placeholder{color:#fff;opacity:.6}
+
+        /* ---------- mobile ---------- */
+    @media (min-width:781px){
+        .label{font-size:clamp(.85rem,1.1vw,1rem)}
+        .btn{font-size:.9rem}
+        p.label.reveal:first-child, .footer>.label:first-child{font-size:clamp(1.5rem,1.3vw,1.2rem)}
+    }
 
         /* ---------- mobile ---------- */
     @media (max-width:780px){
@@ -203,7 +242,6 @@
     .footer{padding-inline:6vw}
     /* base rhythm */
     body{font-size:1rem}
-    .label{letter-spacing:.26em}
     section{padding:clamp(4.5rem,16vw,6rem) 0}
     .tight{padding-top:0}
     h2.display{font-size:clamp(2.5rem,12vw,3.4rem)}
@@ -214,28 +252,37 @@
     .nav li{display:none}
     .nav li:has(a[href="#rsvp"]){display:block}
 
-    /* hero: names sit low, photo shows above them */
-    .hero{justify-content:flex-end;padding:6rem 6vw 6.5rem}
+    /* hero: name centred on screen, date row pinned to the bottom */
+    .hero{justify-content:center;padding:7rem 6vw}
     .hero-bg .photo{background-position:center 30%}
-    .kicker{margin-bottom:1.2rem}
-    .names{font-size:clamp(4.5rem,23vw,7.5rem)}
-    .hero-meta{flex-direction:column;align-items:flex-start;gap:.8rem;margin-top:2rem}
+    .kicker{margin-bottom:.6rem}
+    .names{font-size:clamp(3.6rem,18vw,6rem);display:flex;justify-content:center;margin-bottom:2.4rem}
+    .hero-meta{left:6vw;right:6vw;bottom:1.5rem;flex-direction:column;align-items:flex-start;gap:.8rem}
     .hero-meta .grow{width:100%;flex:none}
     .cue{height:56px}
 
-    /* when & where: edge-to-edge photo, venues split by a hairline */
-    .when{grid-template-columns:1fr;gap:2.5rem}
-    .when .photo{width:100vw;margin-left:-6vw}
-    .when h2.display{font-size:clamp(2.4rem,11vw,3.2rem)}
-    .when .rule{margin:2rem 0}
-    .venues{grid-template-columns:1fr;gap:0}
-    .venues>div+div{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+
+    /* when & where (mobile): photo as full-bleed background, centred minimal stack */
+    #when{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--fg);color:var(--bg);--line:rgba(250,246,236,.35);--mute:rgba(250,246,236,.75)}
+    #when::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.55) 0%,rgba(47,46,44,.7) 50%,rgba(47,46,44,.85) 100%);pointer-events:none}
+    .when{display:block;text-align:center}
+    .when .photo{position:absolute;inset:0;aspect-ratio:auto;background-position:35% center}
+    .when>div:last-child{position:relative;z-index:1}
+    .when h2.display{font-size:clamp(2rem,8.5vw,2.6rem);line-height:1.15;letter-spacing:.5pt;margin:.5em 0 .6em}
+    .when .rule{width:40px;margin:2.4rem auto}
+    .venues{grid-template-columns:1fr;gap:2.4rem}
+    .venues>div{position:relative}
+    .venues>div+div{padding-top:2.4rem}
+    .venues>div+div::before{content:"";position:absolute;top:0;left:50%;width:40px;height:1px;background:var(--line);transform:translateX(-50%)}
+    .venues h3{font-size:1.35rem;line-height:1.35;max-width:20ch;margin:.5rem auto .3rem}
+    .venues p.muted{font-size:.9rem;line-height:1.6}
+    .venues .link{margin-top:1rem}
 
     /* countdown: one row, like a clock */
     .count{margin-top:2rem}
     .count>div{gap:.5rem;padding:0 .2rem}
     .num{font-size:clamp(2rem,10vw,2.8rem)}
-    .count .label{font-size:.62rem;letter-spacing:.14em}
+    .count .label{font-size:.62rem}
 
     /* story */
     .lead{margin:1.2rem 0 2.5rem}
@@ -255,10 +302,14 @@
     .nm{font-size:1.15rem;line-height:1.8}
 
     /* details */
-    .attire{grid-template-columns:1fr;gap:2rem;margin-bottom:3.5rem}
+    .attire>div{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:clamp(1.2rem,2.5vw,2rem)}
+    .attire-icon{grid-column:2;grid-row:1/3;width:clamp(56px,6vw,80px);height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 
     /* timeline */
-    .tl-row{grid-template-columns:1fr 36px 1fr;padding:1.1rem 0}
+    .tl-item{grid-template-columns:1fr 48px 1fr;padding:1rem 0}
+    .tl-text::after{right:-18px;width:12px}
+    .tl-item:nth-child(even) .tl-text::after{left:-18px}
+    .tl-icon{width:44px;height:44px}
 
     /* faq */
     summary{padding:1.3rem 0}
@@ -279,15 +330,14 @@
 </head>
 <body>
 
-    <div class="curtain" aria-hidden="true"><span>J &amp; J</span></div>
+    <div class="curtain" aria-hidden="true"><span class="write">jp &amp; sette</span></div>
     <div class="progress" aria-hidden="true"></div>
 
         <nav class="nav">
-        <a href="#top" class="brand">J&amp;J</a>
+        <a href="#top" class="brand">jp &amp; sette</a>
         <ul>
-            <li><a class="label" href="#story">Story</a></li>
+            <li><a class="label" href="#when">The Wedding</a></li>
             <li><a class="label" href="#details">Details</a></li>
-            <li><a class="label" href="#gallery">Gallery</a></li>
             <li><a class="label nav-btn" href="#rsvp">RSVP</a></li>
         </ul>
         </nav>
@@ -295,43 +345,37 @@
         <header class="hero" id="top">
         <div class="hero-bg" aria-hidden="true"><div class="photo" style="--img:url('https://images.unsplash.com/photo-1629687465588-894090aea629?auto=format&fit=crop&w=2400&q=70')"></div></div>
         <p class="label kicker late" style="--d:2.1s">The wedding of</p>
-        <h1 class="names display">
-            <span class="row"><span class="split">John</span></span>
-            <span class="row r2"><span class="split">&amp;</span></span>
-            <span class="row r3"><span class="split">Jeasette</span></span>
-        </h1>
+        <h1 class="names display"><span class="write" style="--d:2s">jp &amp; sette</span></h1>
         <div class="hero-meta late" style="--d:2.5s">
-            <span class="label">12 · 06 · 2027</span>
+            <span class="label">02 · 05 · 2027</span>
             <span class="grow"></span>
-            <span class="label">#JohnMeetsJeasette</span>
+            <span class="label">#JPisallSETTE</span>
         </div>
         <span class="cue" aria-hidden="true"></span>
         </header>
 
-        <div class="marquee" aria-hidden="true">
-        <div class="track"><span>John &amp; Jeasette</span><span>— 12 June 2027 —</span></div>
     </div>
 
     <section id="when">
         <div class="wrap when">
-            <div class="photo clip" style="--img:url('C.jpg')" role="img" aria-label="John and Jeasette"></div>
+            <div class="photo clip" style="--img:url('images/church.jpeg')" role="img" aria-label="John and Jeasette"></div>
             <div>
             <p class="label reveal">Save the date</p>
-            <h2 class="display reveal">Saturday,<br><i>the twelfth of June,</i><br>2027</h2>
-            <p class="reveal" style="--d:.1s">Three o'clock in the afternoon</p>
+            <h2 class="display reveal">Friday,<br><i>the 5th of February,</i><br>2027</h2>
+            <p class="reveal" style="--d:.1s">2 o'clock in the afternoon</p>
             <div class="rule"></div>
             <div class="venues">
                 <div class="reveal">
                 <p class="label">Ceremony</p>
-                <h3 class="display">Archdiocesan Shrine & Parish of St. James the Greaterl</h3>
-                <p class="muted">Street Address, City</p>
-                <a class="link label" href="https://maps.app.goo.gl/zEstrU6yH4hQkAYa7" target="_blank" rel="noopener">Open map ↗</a>
-                </div>
+                <h3 class="display">St. Therese of the Child Jesus and the Holy Face Parish Church</h3>
+                <p class="muted">Talisay, Lipa City, Batangas</p>
+                <a class="link label" href="https://www.google.com/maps?cid=3597125702079743069&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" target="_blank" rel="noopener">Open map ↗</a>
+                </div>  
                 <div class="reveal" style="--d:.15s">
                 <p class="label">Reception</p>
-                <h3 class="display">idk</h3>
-                <p class="muted">Street Address, City</p>
-                <a class="link label" href="https://maps.app.goo.gl/NJxFRL669KPhUcHT8" target="_blank" rel="noopener">Open map ↗</a>
+                <h3 class="display">10 22 Lipa, Murraya Hall</h3>
+                <p class="muted">Lipa-Alaminos Road, Lipa City, Batangas</p>
+                <a class="link label" href="https://www.google.com/maps/place/10+22+Lipa/@13.9822732,121.2057813,17z/data=!4m17!1m5!2m4!1smurraya+hall!5m2!5m1!1s2026-12-12!3m10!1s0x33bd6b3d925a5553:0x8751f0ab3e10b7c3!5m3!1s2026-12-12!4m1!1i2!8m2!3d13.9822732!4d121.2083562!15sCgxtdXJyYXlhIGhhbGxaDiIMbXVycmF5YSBoYWxskgEMcmVzb3J0X2hvdGVsmgEkQ2hkRFNVaE5NRzluUzBWSlEwRm5TVU5DYm1GaVF6aDNSUkFC4AEA-gEECCoQSg!16s%2Fg%2F11rvhkr16y?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Open map ↗</a>
                 </div>
             </div>
             </div>
@@ -353,53 +397,47 @@
     <section id="story">
         <div class="wrap">
             <p class="label reveal">Our story</p>
-            <p class="lead display" data-words>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            <p class="lead display" data-words>We met at our very first job, starting as friends in a big new world filled with small insects, coffee breaks, and shared experiences. Little did we know that the friendship we were building would eventually turn into something more. On April 23, 2018, we made it official and began writing our story as a couple<br><br>Since then, we’ve explored new places, discovered good food, shared countless cups of coffee, and collected adventures we’ll always look back on fondly. Through every trip and unfamiliar destination, we’ve learned to rely on each other, be more patient, and find our way together.</p>
             <div class="story-body">
-            <p class="reveal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
-            <p class="reveal" style="--d:.15s">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            <p class="reveal">On March 18, 2024, during one of our most memorable trips, JP proposed in the most heartfelt and meaningful way — simple, thoughtful, and completely us.
+In 2025, we picked up tennis and found another way to enjoy life together. We’re still learning the game, finding our rhythm, and figuring out when to serve, rally, or let the other take the lead.</p>
+            <p class="reveal" style="--d:.15s">Looking back, it’s amazing how the person we first met as a coworker became our best friend, favorite travel companion, and the person we get to share life’s little and big moments with. There are still so many places to see, food to try, coffees to discover, and adventures waiting for us.
+
+And now, on February 5, 2027, we get to make another promise — to keep choosing each other through all the adventures, unexpected turns, and ordinary days ahead.
+
+<b>What started as a friendship has become our favorite part of life. And we can’t wait to see where forever takes us.</b></p>
             </div>
-            <p class="signoff display reveal"><i>With love, Jeasette &amp; John Paul</i></p>
+            <p class="signoff display reveal"><i>With love, JP &amp; Sette</i></p>
         </div>
     </section>
-        <div class="breakline">
-        <div class="photo" style="--img:url('https://images.unsplash.com/photo-1606490208247-b65be3d94cd1?auto=format&fit=crop&w=2400&q=70')" role="img" aria-label="John Paul and Jeasette"></div>
-        <div class="breakline-text">
-            <p class="label">Since 2017</p>
-            <p class="display"><i>and still talking</i></p>
-        </div>
-    </div>
+
     <section id="entourage" class="center tight">
         <div class="wrap">
             <p class="label reveal">With the blessing of</p>
             <h2 class="display reveal">The <i>Entourage</i></h2>
             <div class="pair reveal">
-            <div><p class="label">Parents of the Groom</p><p class="nm">Mr. John Paul<br>Mrs. Jeasette</p></div>
-            <div><p class="label">Parents of the Bride</p><p class="nm">Mr. John Paul<br>Mrs. Jeasette</p></div>
+            <div><p class="label">Parents of the Groom</p><p class="nm">Mr. Nicolas Oscar Magboo<br>Mrs. Maxima Magboo</p></div>
+            <div><p class="label">Parents of the Bride</p><p class="nm">Mr. Edgar Cabeza<br>Mrs. Marilou Cabeza</p></div>
             </div>
             <div class="rule"></div>
             <p class="label reveal">Principal Sponsors</p>
             <div class="pair reveal">
-            <p class="nm">Mr. sd;licsdl<br>Mr. lskdcjlasd<br>Mr. sdcsdlkj<br>Mr. laksdcjlad</p>
-            <p class="nm">Mrs. sdklcdl<br>Mrs. alskdcjaldkc<br>Mrs. sldckadlkc<br>Mrs. sdclkasdlca</p>
+            <p class="nm">Mr. Joselito Tapay<br>Mr. Alfredo Gonzales<br>Mr. Alejo Unias<br>Mr. Archie Baisas<br>Mr. Felipe Ciceron</p>
+            <p class="nm">Mrs. Cecille Tapay<br>Mrs. Marivic Palapas<br>Mrs. Noemi Unias<br>Mrs. Catherine Baisas<br>Mrs. Melania Ciceron</p>
             </div>
             <div class="rule"></div>
             <div class="pair reveal">
-            <div><p class="label">Best Man</p><p class="nm">Joshua garcia</p></div>
-            <div><p class="label">Maid of Honor</p><p class="nm">alsdkcdl</p></div>
+            <div><p class="label">Best Man</p><p class="nm">Clemen Jay-r Magboo</p></div>
+            <div><p class="label">Maid of Honor</p><p class="nm">Melissa Areola-Medinacelli</p></div>
             </div>
             <div class="pair reveal">
-            <div><p class="label">Groomsmen</p><p class="nm">dscksdhckd<br>Msdl;can<br>dlskclUy<br>skldcjlsdCo</p></div>
-            <div><p class="label">Bridesmaids</p><p class="nm">csddswa<br>qweopfndc<br>dckdcky<br>Hanslkdcjdsklo</p></div>
+            <div><p class="label">Groomsmen</p><p class="nm">Christine Mae Cabeza<br>Camella Singson<br>Arvee Gavino<br>Christian Mariscotes<br>Ariane Cinco<br>Kim John Rull Nate</p></div>
+            <div><p class="label">Bridesmaids</p><p class="nm">Eejay Jetomo<br>Alecks Jasper Losa<br>Eduardo Hernandez III<br>Jan Paolo Umerez<br>Mark Lester Revilloza</p></div>
             </div>
             <div class="rule"></div>
-            <div class="trio reveal">
-            <div><p class="label">Candle</p><p class="nm">qwe &amp; qwer</p></div>
-            <div><p class="label">Veil</p><p class="nm">Masdcd &amp; qwer</p></div>
-            <div><p class="label">Cord</p><p class="nm">Jehosvsdjkc &amp; wsdcsd</p></div>
-            </div>
             <div class="pair reveal">
-            <div><p class="label">Ring Bearer</p><p class="nm">LclskKes</p></div>
-            <div><p class="label">Flower Girl</p><p class="nm">MiSDCKDs</p></div>
+            <div><p class="label">Ring Bearer</p><p class="nm">Jim Nicole Magboo</p></div>
+            <div><p class="label">Flower Girl</p><p class="nm">Maxine Angela Cabeza</p></div>
             </div>
         </div>
     </section>
@@ -409,12 +447,12 @@
             <p class="label reveal">The finer details</p>
             <h2 class="display reveal">Strictly <i>formal</i></h2>
             <div class="attire">
-            <div class="reveal"><p class="label">Gentlemen</p><p class="big">Black suit or barong</p></div>
+            <div class="reveal"><p class="label">Gentlemen</p><p class="big">Black suit and Tie</p></div>
             <div class="reveal" style="--d:.12s"><p class="label">Ladies</p><p class="big">Long gown</p></div>
             </div>
-            <p class="label reveal">The colours — black, white &amp; every grey between</p>
+            <p class="label reveal">The colours — Honey Bloom, Lilac Mist, Sky Haze, Petal Blush &amp; Olive Green</p>
             <div class="swatches">
-            <span style="--c:#0c0c0c;--n:0"></span><span style="--c:#3a3a38;--n:1"></span><span style="--c:#77776f;--n:2"></span><span style="--c:#bdbcb6;--n:3"></span><span style="--c:#f5f4f0;--n:4"></span>
+            <span style="--c:#EBD990;--n:0"></span><span style="--c:#D7C8E6;--n:1"></span><span style="--c:#B3BFCB;--n:2"></span><span style="--c:#EBB2B1;--n:3"></span><span style="--c:#8B9649;--n:4"></span>
             </div>
         </div>
     </section>
@@ -425,36 +463,58 @@
             <h2 class="display reveal">Wedding <i>timeline</i></h2>
         </div>
         <div class="timeline wrap">
-            <span class="tl-fill"></span>
-            <div class="tl-row reveal"><span class="tl-time display">3:00 PM</span><span class="tl-dot"></span><span class="label">Ceremony</span></div>
-            <div class="tl-row reveal"><span class="tl-time display">4:30 PM</span><span class="tl-dot"></span><span class="label">Photos</span></div>
-            <div class="tl-row reveal"><span class="tl-time display">5:30 PM</span><span class="tl-dot"></span><span class="label">Cocktails</span></div>
-            <div class="tl-row reveal"><span class="tl-time display">6:30 PM</span><span class="tl-dot"></span><span class="label">Reception</span></div>
-            <div class="tl-row reveal"><span class="tl-time display">9:00 PM</span><span class="tl-dot"></span><span class="label">Dancing</span></div>
+            <div class="tl-line" aria-hidden="true">
+                <svg viewBox="0 0 40 1000" preserveAspectRatio="none"><path d="M20 0C27 40 13 85 20 125S27 210 20 250S13 335 20 375S27 460 20 500S13 585 20 625S27 710 20 750S13 835 20 875S27 960 20 1000"/></svg>
+                <svg class="tl-ink" viewBox="0 0 40 1000" preserveAspectRatio="none"><path d="M20 0C27 40 13 85 20 125S27 210 20 250S13 335 20 375S27 460 20 500S13 585 20 625S27 710 20 750S13 835 20 875S27 960 20 1000"/></svg>
+            </div>
+            <ol class="tl-list">
+                <li class="tl-item reveal">
+                    <div class="tl-text"><span class="tl-time display">2:00 PM</span><span class="label">Ceremony</span></div>
+                    <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="29" r="10"/><circle cx="29" cy="29" r="10"/><path d="M26 14.5 29 10l3 4.5-3 4.5z"/></svg>
+                </li>
+                <li class="tl-item reveal">
+                    <div class="tl-text"><span class="tl-time display">3:30 PM</span><span class="label">Photos & Cocktails</span></div>
+                    <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="16" width="34" height="23" rx="3"/><path d="M17 16l2.5-5h9l2.5 5"/><circle cx="24" cy="27.5" r="7"/><circle cx="24" cy="27.5" r="3"/><circle cx="35.5" cy="20.5" r="1"/></svg>
+                </li>
+                <li class="tl-item reveal">
+                    <div class="tl-text"><span class="tl-time display">6:00 PM</span><span class="label">Dinner</span></div>
+                    <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="10.5"/><circle cx="24" cy="25" r="6.5"/><path d="M8 12v26M6 12v6q2 3 4 0v-6"/><path d="M40 12c4 5 3.5 11 0 13.5V38"/></svg>
+                </li>
+                <li class="tl-item reveal">
+                    <div class="tl-text"><span class="tl-time display">7:00 PM</span><span class="label">Toast & Speeches</span></div>
+                    <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(14 41) rotate(12)"><path d="M-4.5-28h9l-1.5 13a3 3 0 0 1-6 0z"/><path d="M0-12V0M-4 0h8"/></g><g transform="translate(34 41) rotate(-12)"><path d="M-4.5-28h9l-1.5 13a3 3 0 0 1-6 0z"/><path d="M0-12V0M-4 0h8"/></g><path d="M24 4v4M19 6l2 3M29 6l-2 3"/></svg>
+                </li>
+                <li class="tl-item reveal">
+                    <div class="tl-text"><span class="tl-time display">8:00 PM</span><span class="label">Dancing</span></div>
+                    <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v8"/><circle cx="24" cy="24" r="12"/><ellipse cx="24" cy="24" rx="5" ry="12"/><path d="M12.6 20h22.8M12 24h24M12.6 28h22.8"/><path d="M40 6v6M37 9h6"/></svg>
+                </li>
+            </ol>
         </div>
     </section>
 
     <section id="gifts" class="center tight">
         <div class="narrow">
             <p class="label reveal">Gift guide</p>
-            <p class="verse display reveal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+            <p class="verse display reveal">“ Your presence is the greatest gift!” <br></br>
+
+But if you’d like, a little contribution toward our future would mean so much to us.</p>
         </div>
     </section>
 
     <section class="invert center">
         <p class="label reveal">A gentle request</p>
         <h2 class="outline reveal">Unplugged</h2>
-        <p class="narrow reveal muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse et massa non nisl dapibus rutrum. Sed nulla nunc, eleifend non felis in, hendrerit tempor ipsum.</p>
+        <p class="narrow reveal muted">Be present with us.<br><br>We kindly invite our guests to put away their phones and cameras during the ceremony. We have special people capturing these moments, so we’d love for you to simply relax, be present, and share this beautiful moment with us.<br><br>We can’t wait to see your smiling faces as we say “I do!”</p>
     </section>
 
     <section id="faq">
         <div class="narrow">
             <div class="center"><p class="label reveal">Good to know</p><h2 class="display reveal">Questions</h2></div>
-            <details class="reveal"><summary>Can I bring a plus-one?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
-            <details class="reveal"><summary>Are children welcome?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
-            <details class="reveal"><summary>Is there parking at the venue?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
-            <details class="reveal"><summary>What if I have dietary restrictions?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
-            <details class="reveal"><summary>When should I reply?</summary><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></details>
+            <details class="reveal"><summary>Is there a parking available?</summary><p>Yes! The venue has parking for all guests. Attendants will be there to guide you.</p></details>
+            <details class="reveal"><summary>Can I bring a guest?</summary><p>To make sure we can spend quality time together, please follow the number indicated on your invitation.</p></details>
+            <details class="reveal"><summary>Can I bring children?</summary><p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for understanding!</p></details>
+            <details class="reveal"><summary>What if I have dietary restrictions?</summary><p>Please let us know in RSVP so the caterers can make sure your meal is perfect.</p></details>
+            <details class="reveal"><summary>Can I take photos?</summary><p>Our ceremony will be unplugged, so we kindly ask that phones and cameras be put away-let's all fully present in the moment. You'll have plenty of opportunities for photos at the reception!</p></details>
         </div>
     </section>
 
@@ -475,11 +535,11 @@
 
     <!-- ===== RSVP SECTION ===== -->
         <section id="rsvp" class="rsvp center">
-        <div class="rsvp-bg photo" style="--img:url('https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=2000&q=70')" aria-hidden="true"></div>
+        <div class="rsvp-bg photo" style="--img:url('images/rsvp.jpeg')" aria-hidden="true"></div>
         <div class="narrow">
-            <p class="label reveal">Kindly reply</p>
+            <p class="label reveal">Kindly RSVP</p>
             <h2 class="display reveal">Will you <i>join us?</i></h2>
-            <p class="reveal muted" style="--d:.1s">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <p class="reveal" style="--d:.1s">We reserved seat/s for you.</p>
             <form class="lookup reveal" id="lookup" style="--d:.2s" novalidate>
                 <label class="label" for="guest-name">Find your invitation</label>
                 <div class="field"><input id="guest-name" placeholder="Your full name" autocomplete="name" spellcheck="false"></div>
@@ -490,22 +550,16 @@
     </section>
     <footer class="invert center footer">
         <p class="label">See you there</p>
-        <p class="foot-names display">J <i>&amp;</i> J</p>
-        <p class="label">12 · 06 · 2027 · #John PaulMeetsJeasette</p>    
+        <p class="foot-names display">J<i>&amp;</i>S</p>
+        <p class="label">02 · 05 · 2027 · #JPisallSETTE</p>    
         <a href="#top" class="label link">Back to top ↑</a>
+        <div class="footer-bg photo" style="--img:url('images/footer.jpeg')" aria-hidden="true"></div>
     </footer>
 
     <script>
         
         /* ===== EDIT: wedding date & time ===== */
-        const WEDDING_DATE = new Date('2027-01-12T15:00:00+08:00');
-
-        /* split hero names into letters */
-        let n = 0;
-        document.querySelectorAll('.split').forEach(el => {
-        const chars = [...el.textContent]; el.textContent = '';
-        chars.forEach(ch => { const s = document.createElement('span'); s.className = 'char'; s.style.setProperty('--i', n++); s.textContent = ch; el.appendChild(s); });
-        });
+        const WEDDING_DATE = new Date('2027-02-05T14:00:00+08:00');
 
         /* marquee: repeat content until wide enough, then double it for a seamless loop */
         document.querySelectorAll('.track').forEach(t => {
@@ -522,7 +576,7 @@
 
         /* scroll-linked effects */
         const lead = document.querySelector('[data-words]');
-        lead.innerHTML = lead.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+        lead.innerHTML = lead.innerHTML.trim().split(/<br\s*\/?>/i).map(line => line.trim() ? line.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ') : '').join('<br>');
         const words = lead.querySelectorAll('.w');
         const bar = document.querySelector('.progress');
         const tl = document.querySelector('.timeline');
