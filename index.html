@@ -69,6 +69,8 @@
     .nav ul a.nav-btn{padding:.6em .9em .6em 1.25em;border:1px solid currentColor;transition:background .5s var(--ease),color .5s var(--ease)}
     .nav ul a.nav-btn::after{display:none}
     .nav ul a.nav-btn:hover{background:#fff;color:#000}
+    .nav.on-footer{mix-blend-mode:normal}
+    .nav.on-footer .brand{color:#000}
 
     /* ---------- hero ---------- */
     .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5vw 5rem}
@@ -78,7 +80,9 @@
     .names{font-family:var(--script);font-weight:400;font-size:clamp(4.4rem,13vw,11rem);line-height:1.3;letter-spacing:0;text-align:center;white-space:nowrap}
     .hero .names{font-family:'The Seasons',serif}
     .names .write{padding:.6em .8em;margin:-.6em -.8em}
+    .names .amp{font-size:.55em}
     .hero-meta{position:absolute;left:5vw;right:5vw;bottom:clamp(1.5rem,3vw,2.5rem);display:flex;align-items:center;gap:1.5rem}
+    .hero-meta .label{font-size:clamp(1.5rem,1.6vw,1.3rem)}
     .hero-meta .grow{flex:1;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;animation:grow 1.8s var(--ease) 2.6s forwards}
     @keyframes grow{to{transform:scaleX(1)}}
     .cue{position:absolute;left:50%;bottom:0;width:1px;height:72px;background:var(--line);overflow:hidden}
@@ -97,16 +101,21 @@
     .when .label{font-size:clamp(.85rem,1.1vw,1rem)}
     .when h2.display + p{font-size:clamp(1.2rem,1.5vw,1.45rem)}
     .venues{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .venues-single{grid-template-columns:1fr}
     .venues h3{font-size:1.7rem;margin:.4rem 0 .2rem}
     .venues .link{margin-top:1rem}
-    @media (min-width:781px){
-        #when{overflow:hidden}
-        .when{width:auto;margin:0;padding:0 5vw 0 calc(50vw + clamp(3rem,6vw,6rem))}
-        .when .photo{position:absolute;top:0;bottom:0;left:0;width:50vw;background-position:center}
-        .when>div:last-child{max-width:640px}
-        .when .label{font-size:clamp(.85rem,1.1vw,1rem)}
-        .when h2.display + p{font-size:clamp(1.2rem,1.5vw,1.45rem)}
-    }
+
+
+@media (min-width:781px){
+    #when,#reception{overflow:hidden}
+    .when{width:auto;margin:0;padding:0 5vw 0 calc(50vw + clamp(3rem,6vw,6rem))}
+    .when .photo{position:absolute;top:0;bottom:0;left:0;width:50vw;background-position:center}
+    .when>div:last-child{max-width:640px}
+    .when .label{font-size:clamp(.85rem,1.1vw,1rem)}
+    .when h2.display + p{font-size:clamp(1.2rem,1.5vw,1.45rem)}
+    .when.mirror{padding:0 calc(50vw + clamp(3rem,6vw,6rem)) 0 5vw}
+    .when.mirror .photo{left:auto;right:0}
+}
     /* ---------- countdown ---------- */
     .count{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem}
     .count>div{display:flex;flex-direction:column;align-items:center;gap:.8rem;border-left:1px solid var(--line);padding:0 .5rem}
@@ -116,7 +125,9 @@
     @keyframes tick{from{opacity:0;transform:translateY(-25%)}}
 
     /* ---------- story ---------- */
-        .lead{font-size:clamp(1.5rem,2.7vw,2.4rem);line-height:1.18;margin:1.5rem 0 4rem}
+    #story>.wrap{position:relative;max-width:900px;padding:clamp(2.5rem,6vw,5rem) clamp(1.5rem,5vw,4.5rem);background:#fffdf7;border:1px solid rgba(47,46,44,.12);box-shadow:0 1px 2px rgba(47,46,44,.06),0 12px 30px -8px rgba(47,46,44,.18),0 30px 60px -20px rgba(47,46,44,.15);transform:rotate(-.6deg)}
+    #story>.wrap::before{content:"";position:absolute;inset:10px;border:1px solid rgba(47,46,44,.08);pointer-events:none}
+    .lead{font-size:clamp(1.5rem,2.7vw,2.4rem);line-height:1.18;margin:1.5rem 0 4rem}
     .w{opacity:.13;transition:opacity .5s}
     .w.on{opacity:1}
     .story-body{display:grid;grid-template-columns:1fr 1fr;gap:3rem;color:var(--mute)}
@@ -155,6 +166,7 @@
     .tl-item:nth-child(even) .tl-text{grid-column:3;justify-self:start;text-align:left}
     .tl-item:nth-child(even) .tl-text::after{right:auto;left:-24px}
     .tl-item:nth-child(even) .tl-icon{grid-column:1;justify-self:end;transform:rotate(4deg)}
+    .rm-icon{display:block;width:56px;height:56px;margin:0 auto .8rem;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 
     /* ---------- gifts & unplugged ---------- */
     .outline + p{font-size:clamp(1.15rem,1.8vw,1.5rem)}
@@ -172,10 +184,9 @@
     details p{padding-bottom:1.6rem;color:var(--mute);max-width:60ch;animation:fade .6s ease}
 
     /* ---------- gallery ---------- */
-    .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,15vw,210px);gap:12px;margin-top:3rem}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:3rem}
+    .gallery .photo{aspect-ratio:4/5}
     .gallery .photo:hover{filter:grayscale(0)}
-    .g1{grid-column:1/4;grid-row:span 3}.g2{grid-column:4/7;grid-row:span 2}.g3{grid-column:4/7}
-    .g4{grid-column:1/3;grid-row:span 2}.g5{grid-column:3/5;grid-row:span 2}.g6{grid-column:5/7;grid-row:span 2}
 
     /* ---------- footer ---------- */
     .footer{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7rem 0 3rem;overflow:hidden;isolation:isolate}
@@ -203,7 +214,7 @@
 
     /* ---------- rsvp cta ---------- */
     .rsvp{overflow:hidden;isolation:isolate}
-    .rsvp-bg{filter:none;position:absolute;inset:0;z-index:-1}
+    .rsvp-bg{filter:saturate(.4);position:absolute;inset:0;z-index:-1}
     .rsvp-bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.8)}
     .btn{position:relative;display:inline-block;margin-top:2.8rem;padding:1.2rem 2.8rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font:400 .75rem/1 var(--body);letter-spacing:var(--track);isolation:isolate;overflow:hidden;transition:color .6s var(--ease)}
     .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
@@ -225,7 +236,8 @@
     .lookup .btn:disabled{opacity:.5;cursor:wait}
     @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
     .rsvp, .rsvp *{font-weight:700}
-    .rsvp .lookup input{font-weight:700}
+    .rsvp .lookup input{color:#fff;border-bottom:1px solid rgba(255,255,255,.75)}
+    .rsvp .lookup .field::after{background:#fff;height:2px}
     .rsvp{color:#fff}
     .rsvp .lookup input{color:#fff}
     .rsvp .lookup input::placeholder{color:#fff;opacity:.6}
@@ -269,8 +281,8 @@
 
 
     /* when & where (mobile): photo as full-bleed background, centred minimal stack */
-    #when{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--fg);color:var(--bg);--line:rgba(250,246,236,.35);--mute:rgba(250,246,236,.75)}
-    #when::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.55) 0%,rgba(47,46,44,.7) 50%,rgba(47,46,44,.85) 100%);pointer-events:none}
+    #when,#reception{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--fg);color:var(--bg);--line:rgba(250,246,236,.35);--mute:rgba(250,246,236,.75)}
+    #when::after,#reception::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.55) 0%,rgba(47,46,44,.7) 50%,rgba(47,46,44,.85) 100%);pointer-events:none}
     .when{display:block;text-align:center}
     .when .photo{position:absolute;inset:0;aspect-ratio:auto;background-position:35% center}
     .when>div:last-child{position:relative;z-index:1}
@@ -294,6 +306,9 @@
     .lead{margin:1.2rem 0 2.5rem}
     .story-body{grid-template-columns:1fr;gap:1.2rem}
     .signoff{margin-top:2rem}
+    #story>.wrap{width:92vw;padding:2.2rem 1.4rem;transform:rotate(-.4deg)}
+    #story>.wrap::before{inset:6px}
+    #story .wrap>.label:not(:first-child),#story .wrap>.brand{margin-left:clamp(1rem,3vw,2rem)}
 
     /* breakline: taller, more immersive */
     .breakline{height:72svh;margin-bottom:clamp(4.5rem,16vw,6rem)}
@@ -315,16 +330,13 @@
     .tl-text::after{right:-18px;width:12px}
     .tl-item:nth-child(even) .tl-text::after{left:-18px}
     .tl-icon{width:44px;height:44px}
+    .reminders>p.label{font-size:1.2rem}
 
     /* faq */
     summary{padding:1.3rem 0}
 
     /* gallery */
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:44vw;gap:8px;margin-top:2rem}
-    .gallery .photo{grid-column:auto;grid-row:auto}
-    .gallery .g1{grid-column:1/-1;grid-row:span 2}
-    .gallery .g6{grid-column:1/-1}
-
+    .gallery{grid-template-columns:1fr 1fr;gap:8px;margin-top:2rem}
     /* rsvp: full-width button, easy to tap with a thumb */
     .btn{display:block;width:100%;padding:1.35rem 1rem}
     
@@ -360,8 +372,8 @@
         
         <header class="hero" id="top">
         <div class="hero-bg" aria-hidden="true"><div class="photo" style="--img:url('https://images.unsplash.com/photo-1629687465588-894090aea629?auto=format&fit=crop&w=2400&q=70')"></div></div>
-        <p class="label kicker late" style="--d:2.1s">The wedding of</p>
-        <h1 class="names display"><span class="write" style="--d:2s"><span>JP</span> <span>&amp;</span> <span>Sette</span></span></h1>
+        <p class="label kicker late" style="--d:2.1s">THE WEDDING OF</p>
+        <h1 class="names display"><span class="write" style="--d:2s"><span>jp</span> <span class="amp">&amp;</span> <span>sette</span></span></h1>
         <div class="hero-meta late" style="--d:2.5s">
             <span class="label">02 · 05 · 2027</span>
             <span class="grow"></span>
@@ -371,36 +383,43 @@
         </header>
 
     </div>
-
     <section id="when">
         <div class="wrap when">
             <div class="photo clip" style="--img:url('images/church.jpeg')" role="img" aria-label="JP and Sette"></div>
             <div>
-            <p class="label reveal">Save the date</p>
+            <p class="label reveal">SAVE THE DATE</p>
             <h2 class="display reveal">Friday,<br><i>the 5th of February,</i><br>2027</h2>
             <p class="reveal" style="--d:.1s">2 o'clock in the afternoon</p>
             <div class="rule"></div>
-            <div class="venues">
+            <div class="venues venues-single">
                 <div class="reveal">
                 <p class="label">Ceremony</p>
                 <h3 class="display">St. Therese of the Child Jesus and the Holy Face Parish Church</h3>
                 <p class="muted">Talisay, Lipa City, Batangas</p>
                 <a class="link label" href="https://www.google.com/maps?cid=3597125702079743069&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" target="_blank" rel="noopener">Open map ↗</a>
-                </div>  
-                <div class="reveal" style="--d:.15s">
-                <p class="label">Reception</p>
-                <h3 class="display">10 22 Lipa, Murraya Hall</h3>
-                <p class="muted">Lipa-Alaminos Road, Lipa City, Batangas</p>
-                <a class="link label" href="https://www.google.com/maps/place/10+22+Lipa/@13.9822732,121.2057813,17z/data=!4m17!1m5!2m4!1smurraya+hall!5m2!5m1!1s2026-12-12!3m10!1s0x33bd6b3d925a5553:0x8751f0ab3e10b7c3!5m3!1s2026-12-12!4m1!1i2!8m2!3d13.9822732!4d121.2083562!15sCgxtdXJyYXlhIGhhbGxaDiIMbXVycmF5YSBoYWxskgEMcmVzb3J0X2hvdGVsmgEkQ2hkRFNVaE5NRzluUzBWSlEwRm5TVU5DYm1GaVF6aDNSUkFC4AEA-gEECCoQSg!16s%2Fg%2F11rvhkr16y?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Open map ↗</a>
                 </div>
             </div>
             </div>
         </div>
     </section>
 
+    <!-- ===== EDIT: path to your reception venue photo ===== -->
+    <section id="reception">
+        <div class="wrap when mirror">
+            <div class="photo clip" style="--img:url('images/reception.jpeg')" role="img" aria-label="Reception venue"></div>
+            <div>
+            <p class="label reveal">Reception</p>
+            <h2 class="display reveal">10 22 Lipa, Murraya Hall</h2>
+            <p class="reveal" style="--d:.1s">Lipa-Alaminos Road, Lipa City, Batangas</p>
+            <div class="rule"></div>
+            <a class="link label reveal" style="--d:.1s" href="https://www.google.com/maps/place/10+22+Lipa/@13.9822732,121.2057813,17z/data=!4m17!1m5!2m4!1smurraya+hall!5m2!5m1!1s2026-12-12!3m10!1s0x33bd6b3d925a5553:0x8751f0ab3e10b7c3!5m3!1s2026-12-12!4m1!1i2!8m2!3d13.9822732!4d121.2083562!15sCgxtdXJyYXlhIGhhbGxaDiIMbXVycmF5YSBoYWxskgEMcmVzb3J0X2hvdGVsmgEkQ2hkRFNVaE5NRzluUzBWSlEwRm5TVU5DYm1GaVF6aDNSUkFC4AEA-gEECCoQSg!16s%2Fg%2F11rvhkr16y?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Open map ↗</a>
+            </div>
+        </div>
+    </section>
+
     <section class="invert center" id="countdown">
         <div class="wrap">
-            <p class="label reveal">Counting down to forever</p>
+            <p class="label reveal">One day closer to always</p>
             <div class="count reveal" style="--d:.15s">
             <div><span class="num" data-unit="days">00</span><span class="label">Days</span></div>
             <div><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
@@ -412,30 +431,29 @@
 
     <section id="story">
         <div class="wrap">
-            <p class="label reveal">Our story</p>
-            <p class="lead display" data-words>We met at our very first job, starting as friends in a big new world filled with small insects, coffee breaks, and shared experiences. Little did we know that the friendship we were building would eventually turn into something more. On April 23, 2018, we made it official and began writing our story as a couple<br><br>Since then, we’ve explored new places, discovered good food, shared countless cups of coffee, and collected adventures we’ll always look back on fondly. Through every trip and unfamiliar destination, we’ve learned to rely on each other, be more patient, and find our way together.</p>
+            <p class="label reveal">OUR STORY</p>
+            <p class="lead display" data-words></p>
             <div class="story-body">
-            <p class="reveal">On March 18, 2024, during one of our most memorable trips, JP proposed in the most heartfelt and meaningful way — simple, thoughtful, and completely us.
-In 2025, we picked up tennis and found another way to enjoy life together. We’re still learning the game, finding our rhythm, and figuring out when to serve, rally, or let the other take the lead.</p>
-            <p class="reveal" style="--d:.15s">Looking back, it’s amazing how the person we first met as a coworker became our best friend, favorite travel companion, and the person we get to share life’s little and big moments with. There are still so many places to see, food to try, coffees to discover, and adventures waiting for us.
-
-And now, on February 5, 2027, we get to make another promise — to keep choosing each other through all the adventures, unexpected turns, and ordinary days ahead.
-
+            <p class="reveal"> We first crossed paths at our very first job in 2017. Between workdays, coffee breaks, new experiences, and the little moments in between, we got to know each other and built a friendship that would eventually become our story. On April 23, 2018, we officially became a couple.<br><br>Since then, we’ve explored new places, discovered good food, shared countless cups of coffee, and collected adventures we’ll always look back on fondly. Through every trip and unfamiliar destination, we’ve learned to rely on each other, be more patient, and find our way together.<br>On March 18, 2024, we got engaged in a way that was heartfelt and meaningful — simple, thoughtful, and completely us.
+Along the way, we’ve also found a new thing to enjoy together in tennis, we’re still learning the game, finding our rhythm, and figuring out when to serve, rally, or let the other take the lead.</p>
+            <p class="reveal" style="--d:.15s">And now, we’re ready for the next chapter: a lifetime of shared moments, new places to discover, and choosing each other every day.
 <b>What started as a friendship has become our favorite part of life. And we can’t wait to see where forever takes us.</b></p>
             </div>
-            <p class="signoff display reveal"><i>With love, JP &amp; Sette</i></p>
+            <p class="lead display" data-words></p>
+            <p class="label reveal">With love,</p>
+            <p class="brand"><i>jp &amp; sette</i></p>
         </div>
     </section>
+
+        <!-- ===== BREAKLINE ===== -->
         <div class="breakline">
-        <div class="photo" style="--img:url('https://images.unsplash.com/photo-1606490208247-b65be3d94cd1?auto=format&fit=crop&w=2400&q=70')" role="img" aria-label="John Paul and Jeasette"></div>
-        <div class="breakline-text">
-            <p class="label">Since 2017</p>
-            <p class="display"><i>and still talking</i></p>
+        <div class="photo" style="--img:url('images/breakline2.jpg')" role="img" aria-label="John Paul and Jeasette"></div>
+        <div class="breakline-text"></div>
         </div>
     </div>
+
     <section id="entourage" class="center tight">
         <div class="wrap">
-            <p class="label reveal">With the blessing of</p>
             <h2 class="display reveal">The <i>Entourage</i></h2>
             <div class="pair reveal">
             <div><p class="label">Parents of the Groom</p><p class="nm">Mr. Nicolas Oscar Magboo<br>Mrs. Maxima Magboo</p></div>
@@ -450,11 +468,11 @@ And now, on February 5, 2027, we get to make another promise — to keep choosin
             <div class="rule"></div>
             <div class="pair reveal">
             <div><p class="label">Best Man</p><p class="nm">Clemen Jay-r Magboo</p></div>
-            <div><p class="label">Maid of Honor</p><p class="nm">Melissa Areola-Medinacelli</p></div>
+            <div><p class="label">Matron of Honor</p><p class="nm">Melissa Areola-Medinacelli</p></div>
             </div>
             <div class="pair reveal">
             <div><p class="label">Bridesmaids&men</p><p class="nm">Christine Mae Cabeza<br>Camella Singson<br>Arvee Gavino<br>Christian Mariscotes<br>Ariane Cinco<br>Kim John Rull Nate</p></div>
-            <div><p class="label">Groomsmen</p><p class="nm">Eejay Jetomo<br>Alecks Jasper Losa<br>Eduardo Hernandez III<br>Jan Paolo Umerez<br>Mark Lester Revilloza</p></div>
+            <div><p class="label">Groomsmen</p><p class="nm">Eejay Jetomo<br>Alecks Jasper Losa<br>Eduardo Hernandez III<br>Jan Paolo Umerez<br>Mark Lester Revilloza<br>Ryan Mendoza</p></div>
             </div>
             <div class="rule"></div>
             <div class="pair reveal">
@@ -466,23 +484,22 @@ And now, on February 5, 2027, we get to make another promise — to keep choosin
 
     <section id="details" class="invert">
         <div class="wrap">
-            <p class="label reveal">The finer details</p>
-            <h2 class="display reveal">Strictly <i>formal</i></h2>
+            <p class="label reveal">OUTFIT DETAILS</p>
+            <h2 class="display reveal">Formal Garden <i>Attire</i></h2>
             <div class="attire">
             <div class="reveal"><img class="attire-img" src="images/suit.png" alt="Illustration of a black suit" loading="lazy"><p class="label">Gentlemen</p><p class="big">Black suit and Tie</p></div>
             <div class="reveal" style="--d:.12s"><img class="attire-img" src="images/gown.png" alt="Illustration of a long gown" loading="lazy"><p class="label">Ladies</p><p class="big">Long gown</p></div>
             </div>
-            <p class="label reveal">The colours — Honey Bloom, Lilac Mist, Sky Haze, Petal Blush &amp; Olive Green</p>
+            <p class="label reveal">We kindly encourage you to follow our wedding color palette.</p>
             <div class="swatches">
-            <span style="--c:#EBD990;--n:0"></span><span style="--c:#D7C8E6;--n:1"></span><span style="--c:#B3BFCB;--n:2"></span><span style="--c:#EBB2B1;--n:3"></span><span style="--c:#8B9649;--n:4"></span>
             </div>
         </div>
     </section>
 
     <section id="timeline">
         <div class="wrap center">
-            <p class="label reveal">The order of the day</p>
-            <h2 class="display reveal">Wedding <i>timeline</i></h2>
+            <p class="label reveal">OUR DAY</p>
+            <h2 class="display reveal">WEDDING <i>TIMELINE</i></h2>
         </div>
         <div class="timeline wrap">
             <div class="tl-line" aria-hidden="true">
@@ -512,11 +529,36 @@ And now, on February 5, 2027, we get to make another promise — to keep choosin
                 </li>
             </ol>
         </div>
+        <div class="wrap center reminders">
+            <div class="rule"></div>
+            <p class="label reveal">GENTLE REMINDERS</p>
+            <div class="trio">
+                <div class="reveal">
+                    <svg class="rm-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 19v8l5 4"/><path d="M24 7v5M20 7h8"/><path d="M36 13l2.5-2.5"/></svg>
+                    <p class="big">Be on time</p>
+                </div>
+                <div class="reveal" style="--d:.12s">
+                    <svg class="rm-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 7h24M12 41h24"/><path d="M15 7c0 9 9 12 9 17s-9 8-9 17M33 7c0 9-9 12-9 17s9 8 9 17"/><path d="M24 26v6"/><path d="M17.5 41c1.5-4 4-7 6.5-8 2.5 1 5 4 6.5 8"/></svg>
+                    <p class="big">Finish the event</p>
+                </div>
+                <div class="reveal" style="--d:.24s">
+                    <svg class="rm-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l6-20 14 14z"/><path d="M20 22c3-6 9-5 11-11"/><path d="M22 14l2-4M31 20l5-2M30 27l5 1M38 9v4M36 11h4"/><circle cx="27" cy="7" r=".9" fill="currentColor"/><circle cx="40" cy="24" r=".9" fill="currentColor"/><circle cx="16" cy="12" r=".9" fill="currentColor"/></svg>
+                    <p class="big">Have fun</p>
+                </div>
+            </div>
+        </div>
     </section>
+
+
+    <!-- ===== BREAKLINE ===== -->
+<div class="breakline">
+    <div class="photo" style="--img:url('images/breakline1.jpg')" aria-hidden="true"></div>
+    <div class="breakline-text"></div>
+</div>
 
     <section id="gifts" class="center tight">
         <div class="narrow">
-            <p class="label reveal">Gift guide</p>
+            <p class="label reveal">GIFT GUIDE</p>
             <p class="verse display reveal">“ Your presence is the greatest gift!” <br></br>
 
 But if you’d like, a little contribution toward our future would mean so much to us.</p>
@@ -524,14 +566,14 @@ But if you’d like, a little contribution toward our future would mean so much 
     </section>
 
     <section class="invert center">
-        <p class="label reveal">A gentle request</p>
+        <p class="label reveal">A GENTLE REQUEST</p>
         <h2 class="outline reveal">Unplugged</h2>
         <p class="narrow reveal muted">Be present with us.<br><br>We kindly invite our guests to put away their phones and cameras during the ceremony. We have special people capturing these moments, so we’d love for you to simply relax, be present, and share this beautiful moment with us.<br><br>We can’t wait to see your smiling faces as we say “I do!”</p>
     </section>
 
     <section id="faq">
         <div class="narrow">
-            <div class="center"><p class="label reveal">Good to know</p><h2 class="display reveal">Questions</h2></div>
+            <div class="center"><p class="label reveal">Good to know</p><h2 class="display reveal">Frequently Asked Questions</h2></div>
             <details class="reveal"><summary>Is there a parking available?</summary><p>Yes! The venue has parking for all guests. Attendants will be there to guide you.</p></details>
             <details class="reveal"><summary>Can I bring a guest?</summary><p>To make sure we can spend quality time together, please follow the number indicated on your invitation.</p></details>
             <details class="reveal"><summary>Can I bring children?</summary><p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for understanding!</p></details>
@@ -539,39 +581,79 @@ But if you’d like, a little contribution toward our future would mean so much 
             <details class="reveal"><summary>Can I take photos?</summary><p>Our ceremony will be unplugged, so we kindly ask that phones and cameras be put away-let's all fully present in the moment. You'll have plenty of opportunities for photos at the reception!</p></details>
         </div>
     </section>
+    <!-- ===== BREAKLINE ===== -->
+<div class="breakline">
+    <div class="photo" style="--img:url('images/breakline.jpg')" aria-hidden="true"></div>
+    <div class="breakline-text"></div>
+</div>
 
     <section id="gallery" class="tight">
         <div class="wrap">
             <p class="label reveal">Moments</p>
-            <h2 class="display reveal">Our <i>gallery</i></h2>
+            <h2 class="display reveal">OUR <i>GALLERY</i></h2>
             <div class="gallery">
-            <div class="photo clip g1" style="filter:none;--img:url('images/gallery/P-47.jpeg')"></div>
-            <div class="photo clip g2" style="filter:none;--img:url('images/gallery/P-49.jpeg');--d:.1s"></div>
-            <div class="photo clip g3" style="filter:none;--img:url('images/gallery/P-51.jpeg');--d:.2s"></div>
-            <div class="photo clip g4" style="filter:none;--img:url('images/gallery/P-52.jpeg')"></div>
-            <div class="photo clip g5" style="filter:none;--img:url('images/gallery/P-53.jpeg');--d:.1s"></div>
-            <div class="photo clip g6" style="filter:none;--img:url('images/gallery/P-55.jpeg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/1.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/2.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/3.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/4.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/5.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/6.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/7.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/8.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/9.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/10.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/11.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/12.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/13.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/14.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/15.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/16.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/17.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/18.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/19.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/20.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/21.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/22.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/23.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/24.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/25.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/26.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/27.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/28.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/29.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/30.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/31.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/32.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/33.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/34.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/35.jpg');--d:.1s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/36.jpg');--d:.2s"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/37.jpg')"></div>
+            <div class="photo clip" style="filter:none;--img:url('images/gallery/38.jpg');--d:.1s"></div>
+
+            </div>
             </div>
         </div>
     </section>
 
     <!-- ===== RSVP SECTION ===== -->
         <section id="rsvp" class="rsvp center">
-        <div class="rsvp-bg photo" style="--img:url('images/rsvp.jpeg')" aria-hidden="true"></div>
+        <div class="rsvp-bg photo" style="--img:url('images/rsvp.jpg')" aria-hidden="true"></div>
         <div class="narrow">
             <p class="label reveal">Kindly RSVP</p>
             <h2 class="display reveal">Will you <i>join us?</i></h2>
-            <p class="reveal" style="--d:.1s">We reserved seat/s for you.</p>
+            <p class="reveal" style="--d:.1s">A place has been saved just for you.</p>
+            <p class="reveal" style="--d:.15s;margin-top:.8rem">Kindly respond on or before January 5, 2027.</p>
             <form class="lookup reveal" id="lookup" style="--d:.2s" novalidate>
                 <label class="label" for="guest-name">Find your invitation</label>
                 <div class="field"><input id="guest-name" placeholder="Your full name" autocomplete="name" spellcheck="false"></div>
                 <p class="lookup-msg" id="lookup-msg" aria-live="polite">Type your name exactly as it appears on your invitation.</p>
-                <button class="btn" type="submit">Continue</button>
+                <button class="btn" type="submit">Find my invitation</button>
             </form>
         </div>
     </section>
     <footer class="invert center footer">
-        <p class="label">See you there</p>
+        <p class="label">SEE YOU THERE</p>
         <p class="label">02 · 05 · 2027 · #JPisallSETTE</p>    
         <a href="#top" class="label link">Back to top ↑</a>
         <div class="footer-bg photo" style="--img:url('images/footer.jpeg')" aria-hidden="true"></div>
@@ -602,6 +684,8 @@ But if you’d like, a little contribution toward our future would mean so much 
         const bar = document.querySelector('.progress');
         const tl = document.querySelector('.timeline');
         const breaks = document.querySelectorAll('.breakline');
+        const navEl = document.querySelector('.nav');
+        const footerEl = document.querySelector('.footer');
         const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const progressOf = el => { const r = el.getBoundingClientRect(), vh = innerHeight; return Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .3))); };
         let busy = false;
@@ -613,6 +697,7 @@ But if you’d like, a little contribution toward our future would mean so much 
         tl.style.setProperty('--p', progressOf(tl));
         if (!still) breaks.forEach(b => { const r = b.getBoundingClientRect(); b.style.setProperty('--y', ((r.top + r.height / 2 - innerHeight / 2) * -0.12).toFixed(1) + 'px'); });
         document.querySelectorAll('.clip:not(.in), .breakline:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .85 && r.bottom > 0) el.classList.add('in'); });
+        navEl.classList.toggle('on-footer', footerEl.getBoundingClientRect().top <= navEl.offsetHeight / 2);
         busy = false;
         }
         addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -657,7 +742,7 @@ But if you’d like, a little contribution toward our future would mean so much 
         } catch {
             lookupFail('Connection problem. Please try again.');
         } finally {
-            lookupBtn.disabled = false; lookupBtn.textContent = 'Continue';
+            lookupBtn.disabled = false; lookupBtn.textContent = 'Find my invitation';
         }
         });
     </script>

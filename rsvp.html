@@ -69,6 +69,9 @@
     .select::after{content:"";position:absolute;right:.4rem;top:50%;width:8px;height:8px;border-right:1px solid var(--fg);border-bottom:1px solid var(--fg);transform:translateY(-75%) rotate(45deg);pointer-events:none}
     select{appearance:none;-webkit-appearance:none;width:100%;padding:.4rem 2rem .55rem 0;background:none;border:0;border-bottom:1px solid var(--field);border-radius:0;outline:0;font:italic 400 clamp(1.4rem,3vw,1.9rem)/1.3 var(--display);cursor:pointer;transition:border-color .4s}
     select:focus{border-color:var(--fg)}
+    input[type="tel"]{display:block;width:100%;padding:.4rem 0 .55rem;background:none;border:0;border-bottom:1px solid var(--field);border-radius:0;outline:0;font:italic 400 clamp(1.4rem,3vw,1.9rem)/1.3 var(--display);transition:border-color .4s}
+    input[type="tel"]:focus{border-color:var(--fg)}
+    input[type="tel"]::placeholder{color:var(--mute);opacity:.6}
 
     textarea{display:block;width:100%;padding:1rem 1.1rem;background:var(--bg);border:1px solid var(--field);border-radius:0;outline:0;font:400 1.15rem/1.6 var(--body);resize:vertical;transition:border-color .4s}
     textarea:focus{border-color:var(--fg)}
@@ -146,13 +149,19 @@
                 <p class="err" id="guests-err" aria-live="polite"></p>
             </div>
 
+            <div class="q rise" id="contact-q" style="--d:.04s" hidden>
+                <label class="label" for="contact">Contact number</label>
+                <input id="contact" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="09XX XXX XXXX">
+                <p class="err" id="contact-err" aria-live="polite"></p>
+            </div>
+
             <div class="q rise" id="dietary-q" style="--d:.08s" hidden>
                 <label class="label" for="dietary">Dietary restrictions<span class="opt">(optional)</span></label>
                 <textarea id="dietary" rows="3" maxlength="1000" placeholder="Allergies, vegetarian, halal…"></textarea>
             </div>
 
             <div class="q rise" style="--d:.5s">
-                <label class="label" for="message">A message for the couple<span class="opt">(optional)</span></label>
+                <label class="label" for="message">A little note for the couple<span class="opt">(optional)</span></label>
                 <textarea id="message" rows="4" maxlength="1000"></textarea>
             </div>
 
@@ -171,7 +180,7 @@
         </section>
     </main>
 
-    <footer class="center"><p class="label muted">12 · 06 · 2027 · #JohnMeetsJeasette</p></footer>
+    <footer class="center"><p class="label muted">02 · 05 · 2027 · #JPisallSETTE</p></footer>
 
 <script>
     /* ===== EDIT: paste your Apps Script /exec URL (same one as on the main page) ===== */
@@ -210,11 +219,13 @@
         if (e.target.name === 'response') {
             const declining = e.target.value !== 'accepts';
             $('guests-q').hidden = declining;
+            $('contact-q').hidden = declining;
             $('dietary-q').hidden = declining;
             $('response-err').textContent = '';
         }
         if (e.target.id === 'guests') $('guests-err').textContent = '';
     });
+    $('contact').addEventListener('input', () => $('contact-err').textContent = '');
 
     /* submit */
     form.addEventListener('submit', async e => {
@@ -224,6 +235,8 @@
         let valid = true;
         if (!response) { $('response-err').textContent = 'Please choose one.'; valid = false; }
         if (response === 'accepts' && !guests) { $('guests-err').textContent = 'Please select how many will attend.'; valid = false; }
+        const contact = $('contact').value.trim();
+        if (response === 'accepts' && contact.replace(/\D/g, '').length < 7) { $('contact-err').textContent = 'Please enter a valid contact number.'; valid = false; }
         if (!valid) return form.querySelector('.err:not(:empty)').closest('.q').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
         submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; $('form-err').textContent = '';
@@ -234,6 +247,7 @@
                     name: guest.name,
                     response,
                     guests: response === 'accepts' ? +guests : 0,
+                    contact: response === 'accepts' ? contact : '',
                     dietary: $('dietary').value,
                     message: $('message').value
                 })
@@ -241,7 +255,7 @@
             if (!r.ok) throw new Error(r.error);
             $('thanks-title').innerHTML = r.accepts ? 'Thank <i>you</i>' : 'Thank you for<br><i>letting us know</i>';
             $('thanks-text').textContent = r.accepts
-                ? "We can't wait to celebrate with you on 12 June 2027."
+                ? "We can't wait to celebrate with you on 05 February 2027."
                 : "You'll be missed, and you'll be in our hearts on the day.";
             show('thanks');
             scrollTo({ top: 0, behavior: 'smooth' });
