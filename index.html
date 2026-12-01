@@ -149,6 +149,7 @@
     .swatches{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.5rem}
     .swatches span{width:clamp(48px,7vw,72px);aspect-ratio:1;border-radius:50%;background:var(--c);border:1px solid rgba(250,246,236,.35);transform:scale(0);transition:transform 1s var(--ease) calc(var(--n) * .09s)}
     .swatches.in span{transform:scale(1)}
+    .attire-palette{display:none}
 
     /* ---------- timeline ---------- */
     .timeline{position:relative;max-width:760px;margin-top:3rem}
@@ -247,6 +248,10 @@
         .label{font-size:clamp(.85rem,1.1vw,1rem)}
         .btn{font-size:.9rem}
         p.label.reveal:first-child, .footer>.label:first-child{font-size:clamp(1.5rem,1.3vw,1.2rem)}
+        .attire>div{max-width:600px}
+        .attire-img{max-width:600px}
+        .attire .attire-palette{display:flex;justify-content:center;gap:1.2rem;margin:0 0 1.4rem}
+        .attire-palette span{width:52px}
     }
 
         /* ---------- mobile ---------- */
@@ -256,7 +261,7 @@
 
     
     .footer{padding-inline:6vw}
-    .footer-bg{background-position:right center}
+    .footer-bg{background-position:calc(100% + 30px) center}
     /* base rhythm */
     body{font-size:1rem}
     section{padding:clamp(4.5rem,16vw,6rem) 0}
@@ -272,11 +277,15 @@
     /* hero: name centred on screen, date row pinned to the bottom */
     .hero .names .write>span{display:block}
     .hero{justify-content:center;padding:10rem 6vw}
-    .hero-bg .photo{background-position:center 30%}
+    .hero-bg .photo{background-position:center 30%;filter:grayscale(1) brightness(.72) contrast(.9)}
+    .hero-bg::after{background:linear-gradient(180deg,rgba(47,46,44,.72) 0%,rgba(47,46,44,.62) 45%,rgba(47,46,44,.9) 100%)}
+    .hero .kicker,.hero .names,.hero-meta .label{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+    .hero .kicker{font-weight:600}
     .kicker{margin-bottom:.6rem}
     .names{font-size:clamp(3.6rem,18vw,6rem);display:flex;justify-content:center;margin-bottom:2.4rem}
-    .hero-meta{left:6vw;right:6vw;bottom:1.5rem;flex-direction:column;align-items:flex-start;gap:.8rem}
-    .hero-meta .grow{width:100%;flex:none}
+    .hero-meta{left:6vw;right:6vw;bottom:1.5rem;flex-direction:row;align-items:center;gap:.8rem}
+    .hero-meta .grow{flex:1;width:auto;min-width:.5rem}
+    .hero-meta .label{font-size:clamp(.78rem,3.7vw,1rem);font-weight:600;white-space:nowrap}
     .cue{height:56px}
 
 
@@ -285,6 +294,7 @@
     #when::after,#reception::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(47,46,44,.55) 0%,rgba(47,46,44,.7) 50%,rgba(47,46,44,.85) 100%);pointer-events:none}
     .when{display:block;text-align:center}
     .when .photo{position:absolute;inset:0;aspect-ratio:auto;background-position:35% center}
+    #reception .when .photo{background-position:calc(35% - 10px) center}
     .when>div:last-child{position:relative;z-index:1}
     .when h2.display{font-size:clamp(2rem,8.5vw,2.6rem);line-height:1.15;letter-spacing:.5pt;margin:.5em 0 .6em}
     .when .rule{width:40px;margin:2.4rem auto}
@@ -308,7 +318,8 @@
     .signoff{margin-top:2rem}
     #story>.wrap{width:92vw;padding:2.2rem 1.4rem;transform:rotate(-.4deg)}
     #story>.wrap::before{inset:6px}
-    #story .wrap>.label:not(:first-child),#story .wrap>.brand{margin-left:clamp(1rem,3vw,2rem)}
+    #story .wrap>.label:first-child{display:block;text-align:center}
+    #story .wrap>.label:not(:first-child),#story .wrap>.brand{display:block;text-align:center;margin-left:0}
 
     /* breakline: taller, more immersive */
     .breakline{height:72svh;margin-bottom:clamp(4.5rem,16vw,6rem)}
@@ -321,9 +332,17 @@
     .pair>*+*::before{content:"";position:absolute;top:0;left:50%;width:32px;height:1px;background:var(--line);transform:translateX(-50%)}
     .trio{grid-template-columns:1fr;gap:1.6rem;margin:1.8rem 0}
     .nm{font-size:1.15rem;line-height:1.8}
+    #entourage h2.display{text-transform:uppercase}
+    #entourage h2.display i{font-style:normal}
 
     /* details */
     .attire-icon{grid-column:2;grid-row:1/3;width:clamp(56px,6vw,80px);height:auto;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+
+    .attire{grid-template-columns:1fr;gap:3rem}
+    .attire>div{width:100%;margin-inline:auto}
+    .attire>div:nth-child(2){order:-1}
+    .attire .attire-palette{display:flex;justify-content:center;gap:.5rem;margin:0 0 1.2rem}
+    .attire-palette span{width:34px}
 
     /* timeline */
     .tl-item{grid-template-columns:1fr 48px 1fr;padding:1rem 0}
@@ -331,12 +350,18 @@
     .tl-item:nth-child(even) .tl-text::after{left:-18px}
     .tl-icon{width:44px;height:44px}
     .reminders>p.label{font-size:1.2rem}
+    .reminders .trio{grid-template-columns:repeat(3,1fr);gap:.8rem}
+    .reminders .rm-icon{width:36px;height:36px;margin-bottom:.5rem}
+    .reminders .big{font-size:1.05rem;line-height:1.25}
 
     /* faq */
     summary{padding:1.3rem 0}
 
     /* gallery */
     .gallery{grid-template-columns:1fr 1fr;gap:8px;margin-top:2rem}
+    #gallery .wrap>p.label{display:none}
+    #gallery h2.display{text-align:center}
+    #gallery h2.display i{font-style:normal}
     /* rsvp: full-width button, easy to tap with a thumb */
     .btn{display:block;width:100%;padding:1.35rem 1rem}
     
@@ -373,7 +398,7 @@
         <header class="hero" id="top">
         <div class="hero-bg" aria-hidden="true"><div class="photo" style="--img:url('images/hero.jpg')"></div></div>
         <p class="label kicker late" style="--d:2.1s">THE WEDDING OF</p>
-        <h1 class="names display"><span class="write" style="--d:2s"><span>jp</span> <span class="amp">&amp;</span> <span>sette</span></span></h1>
+        <h1 class="names display"><span class="write" style="--d:2s"><span>John Paul</span> <span class="amp">&amp;</span> <span>Jeasette</span></span></h1>
         <div class="hero-meta late" style="--d:2.5s">
             <span class="label">02 · 05 · 2027</span>
             <span class="grow"></span>
@@ -419,7 +444,7 @@
 
     <section class="invert center" id="countdown">
         <div class="wrap">
-            <p class="label reveal">One day closer to always</p>
+            <p class="label reveal">ONE DAY CLOSER TO ALWAYS</p>
             <div class="count reveal" style="--d:.15s">
             <div><span class="num" data-unit="days">00</span><span class="label">Days</span></div>
             <div><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
@@ -447,7 +472,7 @@ Along the way, we’ve also found a new thing to enjoy together in tennis, we’
 
         <!-- ===== BREAKLINE ===== -->
         <div class="breakline">
-        <div class="photo" style="--img:url('images/breakline2.jpg')" role="img" aria-label="John Paul and Jeasette"></div>
+        <div class="photo" style="filter:none;--img:url('images/breakline2.jpg')" role="img" aria-label="John Paul and Jeasette"></div>
         <div class="breakline-text"></div>
         </div>
     </div>
@@ -484,11 +509,11 @@ Along the way, we’ve also found a new thing to enjoy together in tennis, we’
 
     <section id="details" class="invert">
         <div class="wrap">
-            <p class="label reveal">OUTFIT DETAILS</p>
+            <p class="label reveal">DRESS CODE</p>
             <h2 class="display reveal">Formal Garden <i>Attire</i></h2>
             <div class="attire">
-            <div class="reveal"><img class="attire-img" src="images/suit.png" alt="Illustration of a black suit" loading="lazy"><p class="label">Gentlemen</p><p class="big">Black suit and Tie</p></div>
-            <div class="reveal" style="--d:.12s"><img class="attire-img" src="images/gown.png" alt="Illustration of a long gown" loading="lazy"><p class="label">Ladies</p><p class="big">Long gown</p></div>
+            <div class="reveal"><div class="swatches attire-palette" aria-label="Gentlemen color palette"><span style="--c:#0d0d0d;--n:0" title="Black"></span><span style="--c:#36454F;--n:1" title="Charcoal gray"></span><span style="--c:#1c2b5a;--n:2" title="Navy blue"></span></div><img class="attire-img" src="images/suit.png" alt="Illustration of a black suit" loading="lazy"><p class="label">Gentlemen</p><p class="big">Suit & Tie</p></div>
+            <div class="reveal" style="--d:.12s"><div class="swatches attire-palette" aria-label="Ladies color palette"><span style="--c:#C9B6E4;--n:0" title="Pastel violet"></span><span style="--c:#A9CCE8;--n:1" title="Pastel blue"></span><span style="--c:#F4C2D0;--n:2" title="Pastel pink"></span><span style="--c:#FBEFA6;--n:3" title="Pastel yellow"></span><span style="--c:#B5E2C0;--n:4" title="Pastel green"></span><span style="--c:#FFD1A6;--n:5" title="Pastel orange"></span></div><img class="attire-img" src="images/gown.png" alt="Illustration of a long gown" loading="lazy"><p class="label">Ladies</p><p class="big">Long gown</p></div>
             </div>
             <p class="label reveal">We kindly encourage you to follow our wedding color palette.</p>
             <div class="swatches">
@@ -552,7 +577,7 @@ Along the way, we’ve also found a new thing to enjoy together in tennis, we’
 
     <!-- ===== BREAKLINE ===== -->
 <div class="breakline">
-    <div class="photo" style="--img:url('images/breakline1.jpg')" aria-hidden="true"></div>
+    <div class="photo" style="filter:none;--img:url('images/breakline3.jpg')" aria-hidden="true"></div>
     <div class="breakline-text"></div>
 </div>
 
@@ -578,14 +603,10 @@ But if you’d like, a little contribution toward our future would mean so much 
             <details class="reveal"><summary>Can I bring a guest?</summary><p>To make sure we can spend quality time together, please follow the number indicated on your invitation.</p></details>
             <details class="reveal"><summary>Can I bring children?</summary><p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for understanding!</p></details>
             <details class="reveal"><summary>What if I have dietary restrictions?</summary><p>Please let us know in RSVP so the caterers can make sure your meal is perfect.</p></details>
-            <details class="reveal"><summary>Can I take photos?</summary><p>Our ceremony will be unplugged, so we kindly ask that phones and cameras be put away-let's all fully present in the moment. You'll have plenty of opportunities for photos at the reception!</p></details>
+            <details class="reveal"><summary>Can I take photos?</summary><p>Our ceremony will be unplugged, so we kindly ask that phones and cameras be put away-let's all be fully present in the moment. You'll have plenty of opportunities for photos at the reception!</p></details>
         </div>
     </section>
-    <!-- ===== BREAKLINE ===== -->
-<div class="breakline">
-    <div class="photo" style="--img:url('images/breakline.jpg')" aria-hidden="true"></div>
-    <div class="breakline-text"></div>
-</div>
+
 
     <section id="gallery" class="tight">
         <div class="wrap">
@@ -608,28 +629,6 @@ But if you’d like, a little contribution toward our future would mean so much 
             <div class="photo clip" style="filter:none;--img:url('images/gallery/14.jpg');--d:.1s"></div>
             <div class="photo clip" style="filter:none;--img:url('images/gallery/15.jpg');--d:.2s"></div>
             <div class="photo clip" style="filter:none;--img:url('images/gallery/16.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/17.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/18.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/19.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/20.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/21.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/22.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/23.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/24.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/25.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/26.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/27.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/28.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/29.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/30.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/31.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/32.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/33.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/34.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/35.jpg');--d:.1s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/36.jpg');--d:.2s"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/37.jpg')"></div>
-            <div class="photo clip" style="filter:none;--img:url('images/gallery/38.jpg');--d:.1s"></div>
 
             </div>
             </div>
@@ -656,7 +655,7 @@ But if you’d like, a little contribution toward our future would mean so much 
         <p class="label">SEE YOU THERE</p>
         <p class="label">02 · 05 · 2027 · #JPisallSETTE</p>    
         <a href="#top" class="label link">Back to top ↑</a>
-        <div class="footer-bg photo" style="--img:url('images/footer.jpeg')" aria-hidden="true"></div>
+        <div class="footer-bg photo" style="--img:url('images/footer.jpg')" aria-hidden="true"></div>
     </footer>
 
     <script>
