@@ -85,6 +85,10 @@
     .btn:disabled{opacity:.5;cursor:wait}
     .state .btn{margin-top:2.4rem}
     .thanks-link{margin-top:2.4rem}
+    .summary{width:100%;max-width:440px;margin-top:2.4rem;border-top:1px solid var(--line)}
+    .summary>div{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+    .summary dt{color:var(--mute)}
+    .summary dd{font:italic 400 clamp(1.3rem,2.6vw,1.6rem)/1.3 var(--display);text-transform:none;white-space:pre-wrap;overflow-wrap:anywhere}
 
     @media (max-width:780px){
         body{font-size:1.1rem}
@@ -178,6 +182,12 @@
             <p class="label rise">Reply received</p>
             <h1 class="display greet rise" id="thanks-title" style="--d:.1s"></h1>
             <p class="muted rise" id="thanks-text" style="--d:.2s"></p>
+            <dl class="summary rise" id="summary" style="--d:.25s" hidden>
+                <div><dt class="label">Guests attending</dt><dd id="sum-guests"></dd></div>
+                <div><dt class="label">Contact number</dt><dd id="sum-contact"></dd></div>
+                <div id="sum-dietary-row" hidden><dt class="label">Dietary restrictions</dt><dd id="sum-dietary"></dd></div>
+                <div id="sum-message-row" hidden><dt class="label">Your note for the couple</dt><dd id="sum-message"></dd></div>
+            </dl>
             <a class="link label thanks-link rise" href="index.html" style="--d:.3s">Back to the wedding site</a>
         </section>
     </main>
@@ -259,6 +269,15 @@
             $('thanks-text').textContent = r.accepts
                 ? "We can't wait to celebrate with you on 05 February 2027."
                 : "You'll be missed, and you'll be in our hearts on the day.";
+            /* show their reply back, only if they accepted */
+            $('summary').hidden = !r.accepts;
+            if (r.accepts) {
+                const diet = $('dietary').value.trim(), note = $('message').value.trim();
+                $('sum-guests').textContent = guests;
+                $('sum-contact').textContent = contact;
+                $('sum-dietary').textContent = diet; $('sum-dietary-row').hidden = !diet;
+                $('sum-message').textContent = note; $('sum-message-row').hidden = !note;
+            }
             show('thanks');
             scrollTo({ top: 0, behavior: 'smooth' });
         } catch {
