@@ -56,6 +56,7 @@
     .opt{margin-left:.7em;color:var(--mute)}
     .err{margin-top:.6rem;font-size:1.05rem;color:var(--err)}
     .err:empty{display:none}
+    .seats-note{margin:-.4rem 0 .7rem;font-size:1.05rem}
 
     .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .choice{position:relative;cursor:pointer}
@@ -72,6 +73,9 @@
     input[type="tel"]{display:block;width:100%;padding:.4rem 0 .55rem;background:none;border:0;border-bottom:1px solid var(--field);border-radius:0;outline:0;font:italic 400 clamp(1.4rem,3vw,1.9rem)/1.3 var(--display);transition:border-color .4s}
     input[type="tel"]:focus{border-color:var(--fg)}
     input[type="tel"]::placeholder{color:var(--mute);opacity:.6}
+    #plusone{display:block;width:100%;padding:.4rem 0 .55rem;background:none;border:0;border-bottom:1px solid var(--field);border-radius:0;outline:0;font:italic 400 clamp(1.4rem,3vw,1.9rem)/1.3 var(--display);text-transform:none;transition:border-color .4s}
+    #plusone:focus{border-color:var(--fg)}
+    #plusone::placeholder{color:var(--mute);opacity:.6}
 
     textarea{display:block;width:100%;padding:1rem 1.1rem;background:var(--bg);border:1px solid var(--field);border-radius:0;outline:0;font:400 1.15rem/1.6 var(--body);resize:vertical;transition:border-color .4s}
     textarea:focus{border-color:var(--fg)}
@@ -149,10 +153,17 @@
 
             <div class="q rise" id="guests-q" hidden>
                 <label class="label" for="guests">Number of guests attending</label>
+                <p class="muted seats-note" id="guests-note"></p>
                 <div class="select">
                     <select id="guests"><option value="" disabled selected>Select</option></select>
                 </div>
                 <p class="err" id="guests-err" aria-live="polite"></p>
+            </div>
+
+            <div class="q rise" id="plusone-q" hidden>
+                <label class="label" for="plusone">Name of your guest</label>
+                <input id="plusone" type="text" autocomplete="off" maxlength="100" placeholder="Full name">
+                <p class="err" id="plusone-err" aria-live="polite"></p>
             </div>
 
             <div class="q rise" id="contact-q" style="--d:.04s" hidden>
@@ -184,6 +195,7 @@
             <p class="muted rise" id="thanks-text" style="--d:.2s"></p>
             <dl class="summary rise" id="summary" style="--d:.25s" hidden>
                 <div><dt class="label">Guests attending</dt><dd id="sum-guests"></dd></div>
+                <div id="sum-plusone-row" hidden><dt class="label">Name of your guest</dt><dd id="sum-plusone"></dd></div>
                 <div><dt class="label">Contact number</dt><dd id="sum-contact"></dd></div>
                 <div id="sum-dietary-row" hidden><dt class="label">Dietary restrictions</dt><dd id="sum-dietary"></dd></div>
                 <div id="sum-message-row" hidden><dt class="label">Your note for the couple</dt><dd id="sum-message"></dd></div>
@@ -215,6 +227,7 @@
             $('guest-name').textContent = r.name;
             $('seat-note').textContent = `We have reserved ${r.seats} seat${r.seats > 1 ? 's' : ''} in your honour.`;
             $('replied-note').hidden = !r.replied;
+            $('guests-note').textContent = `You have ${r.seats} seat${r.seats > 1 ? 's' : ''} reserved.`;
             const sel = $('guests');
             for (let i = 1; i <= r.seats; i++) sel.add(new Option(i, i));
             if (r.seats === 1) sel.value = '1';
@@ -226,6 +239,13 @@
         }
     })();
 
+    /* guest-name field: only for 2-seat invitations, and only when 2 are attending */
+    function updatePlusOne() {
+        const accepting = form.querySelector('input[name="response"]:checked')?.value === 'accepts';
+        $('plusone-q').hidden = !(accepting && guest && guest.seats === 2 && $('guests').value === '2');
+        if ($('plusone-q').hidden) $('plusone-err').textContent = '';
+    }
+
     /* show "number of guests" only when accepting */
     form.addEventListener('change', e => {
         if (e.target.name === 'response') {
@@ -236,8 +256,10 @@
             $('response-err').textContent = '';
         }
         if (e.target.id === 'guests') $('guests-err').textContent = '';
+        updatePlusOne();
     });
     $('contact').addEventListener('input', () => $('contact-err').textContent = '');
+    $('plusone').addEventListener('input', () => $('plusone-err').textContent = '');
 
     /* submit */
     form.addEventListener('submit', async e => {
@@ -249,6 +271,8 @@
         if (response === 'accepts' && !guests) { $('guests-err').textContent = 'Please select how many will attend.'; valid = false; }
         const contact = $('contact').value.trim();
         if (response === 'accepts' && contact.replace(/\D/g, '').length < 7) { $('contact-err').textContent = 'Please enter a valid contact number.'; valid = false; }
+        const plusOne = $('plusone-q').hidden ? '' : $('plusone').value.trim();
+        if (!$('plusone-q').hidden && plusOne.length < 2) { $('plusone-err').textContent = "Please enter your guest's name."; valid = false; }
         if (!valid) return form.querySelector('.err:not(:empty)').closest('.q').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
         submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; $('form-err').textContent = '';
@@ -260,6 +284,7 @@
                     response,
                     guests: response === 'accepts' ? +guests : 0,
                     contact: response === 'accepts' ? contact : '',
+                    plusone: plusOne,
                     dietary: $('dietary').value,
                     message: $('message').value
                 })
@@ -274,6 +299,7 @@
             if (r.accepts) {
                 const diet = $('dietary').value.trim(), note = $('message').value.trim();
                 $('sum-guests').textContent = guests;
+                $('sum-plusone').textContent = plusOne; $('sum-plusone-row').hidden = !plusOne;
                 $('sum-contact').textContent = contact;
                 $('sum-dietary').textContent = diet; $('sum-dietary-row').hidden = !diet;
                 $('sum-message').textContent = note; $('sum-message-row').hidden = !note;
